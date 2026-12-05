@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f3">
+  <meta name="description" content="Painel executivo da Loja Modelo: 250 vendas de 2025 em indicadores, gráficos interativos e insights para a gestão.">
+  <title>Painel Executivo | Loja Modelo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23faf7f3'/%3E%3Ccircle cx='26' cy='26' r='11' fill='%23b9a7f0'/%3E%3Ccircle cx='38' cy='26' r='11' fill='%23f6b79a'/%3E%3Ccircle cx='26' cy='38' r='11' fill='%239fd9c0'/%3E%3Ccircle cx='38' cy='38' r='11' fill='%23a9cdeb'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23faf7f3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="dots"></span>
+  </div>
+  <div id="topo"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Loja Modelo — início do painel">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="15" cy="15" r="9" fill="#b9a7f0"/>
+          <circle cx="25" cy="15" r="9" fill="#f6b79a" opacity=".88"/>
+          <circle cx="15" cy="25" r="9" fill="#9fd9c0"/>
+          <circle cx="25" cy="25" r="9" fill="#a9cdeb" opacity=".92"/>
+          <circle cx="20" cy="20" r="4.4" fill="#faf7f3"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">loja modelo</span>
+          <span class="brand-tag">painel executivo</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Seções do painel">
+        <a class="nav-link" href="#visao-geral">Visão geral</a>
+        <a class="nav-link" href="#produtos">Produtos e estoque</a>
+        <a class="nav-link" href="#vendas">Vendas</a>
+        <a class="nav-link" href="#insights">Insights</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="badge badge-soft badge-header"><span class="dot dot-mint"></span>Dados fictícios · 2025</span>
+        <button type="button" class="btn btn-primary" id="export-top">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span class="btn-label">Exportar CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero-ring" aria-hidden="true"></span>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+              Painel executivo · <span id="periodo">2025</span>
+            </span>
+            <span class="badge badge-soft" id="hero-mode"><span class="dot dot-mint pulse"></span>Base completa</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">O ano da Loja Modelo,<br><em>em uma olhada.</em></h1>
+          <p class="hero-sub">250 vendas de 2025 cruzadas com clientes, produtos, estoque e metas. Ajuste os filtros e veja os indicadores responderem na hora.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#indicadores">Explorar indicadores
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10"/><path d="M17 8v9H8"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#insights">Ler as conclusões</a>
+          </div>
+
+          <div class="hero-meta">
+            <span><i class="dot dot-lav"></i><b id="hero-vendas">250</b> vendas no recorte</span>
+            <span><i class="dot dot-peach"></i>Ticket de <b id="hero-ticket">R$ 0,00</b></span>
+            <span><i class="dot dot-mint"></i>Margem de <b id="hero-margem">0%</b></span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <p class="eyebrow muted">Destaques do recorte</p>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="icon-chip chip-lav"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+              <div class="hero-stat-main"><span class="hero-stat-label">Melhor mês</span><span class="hero-stat-value" id="hero-mes">—</span></div>
+              <span class="hero-stat-sub" id="hero-mes-sub">sem vendas</span>
+            </div>
+            <div class="hero-stat">
+              <span class="icon-chip chip-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div class="hero-stat-main"><span class="hero-stat-label">Região líder</span><span class="hero-stat-value" id="hero-regiao">—</span></div>
+              <span class="hero-stat-sub" id="hero-regiao-sub">ajuste os filtros</span>
+            </div>
+            <div class="hero-stat">
+              <span class="icon-chip chip-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg></span>
+              <div class="hero-stat-main"><span class="hero-stat-label">Vendedor destaque</span><span class="hero-stat-value" id="hero-vendedor">—</span></div>
+              <span class="hero-stat-sub" id="hero-vendedor-sub">sem vendas</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="surface filters" aria-label="Filtros do painel">
+      <div class="filters-top">
+        <div class="filters-title">
+          <span class="icon-chip chip-lav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></span>
+          <span>Filtros</span>
+          <span class="badge badge-lav" id="filtros-ativos" hidden>0 ativos</span>
+        </div>
+        <div class="filters-summary">
+          <p><b id="filtro-vendas">250</b> de 250 vendas · <b id="filtro-valor">R$ 0</b></p>
+          <button type="button" class="btn btn-ghost btn-sm" id="limpar" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Limpar
+          </button>
+        </div>
+      </div>
+
+      <div class="region-chips" id="regiao-chips"></div>
+
+      <div class="filter-controls">
+        <details class="dropdown" id="dd-categoria">
+          <summary class="chip">
+            <svg class="chip-ico ico-mint" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+            Categoria
+            <span class="badge-count" id="cat-count" hidden>0</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="popover" id="cat-popover"></div>
+        </details>
+
+        <details class="dropdown dropdown-right" id="dd-vendedor">
+          <summary class="chip">
+            <svg class="chip-ico ico-sky" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            Vendedor
+            <span class="badge-count" id="vend-count" hidden>0</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="popover" id="vend-popover"></div>
+        </details>
+
+        <details class="dropdown dropdown-right dropdown-period" id="dd-periodo">
+          <summary class="chip">
+            <svg class="chip-ico ico-peach" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <span id="periodo-label">Período</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="popover popover-wide">
+            <div class="month-selects">
+              <label>De
+                <select id="mes-de"></select>
+              </label>
+              <label>Até
+                <select id="mes-ate"></select>
+              </label>
+            </div>
+            <div class="presets" id="presets">
+              <button type="button" class="chip chip-sm" data-de="1" data-ate="12">Ano todo</button>
+              <button type="button" class="chip chip-sm" data-de="1" data-ate="6">1º semestre</button>
+              <button type="button" class="chip chip-sm" data-de="7" data-ate="12">2º semestre</button>
+              <button type="button" class="chip chip-sm" data-de="10" data-ate="12">Último trimestre</button>
+            </div>
+            <p class="mini-hint">Dica: clique em um mês no gráfico de evolução para isolar o período.</p>
+          </div>
+        </details>
+
+        <span class="filter-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Clique nas regiões, barras e fatias para filtrar
+        </span>
+      </div>
+    </section>
+
+    <section id="indicadores" class="kpi-grid" aria-label="Indicadores principais">
+      <article class="kpi kpi-lav">
+        <div class="kpi-top"><span class="kpi-label">Faturamento</span><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/></svg></span></div>
+        <p class="kpi-value" id="kpi-fat">R$ 0</p>
+        <div class="kpi-foot"><span class="dot dot-lav"></span><span id="kpi-fat-nota">—</span><svg class="spark" id="spark-fat" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg></div>
+      </article>
+      <article class="kpi kpi-mint">
+        <div class="kpi-top"><span class="kpi-label">Vendas realizadas</span><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.5 13h-15z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span></div>
+        <p class="kpi-value" id="kpi-vendas">0</p>
+        <div class="kpi-foot"><span class="dot dot-mint"></span><span id="kpi-vendas-nota">—</span></div>
+      </article>
+      <article class="kpi kpi-peach">
+        <div class="kpi-top"><span class="kpi-label">Ticket médio</span><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-2-1.5L15 21l-2-1.5L11 21l-2-1.5L7 21l-2-1.5z"/><path d="M9 8h6M9 12h6"/></svg></span></div>
+        <p class="kpi-value" id="kpi-ticket">R$ 0</p>
+        <div class="kpi-foot"><span class="dot dot-peach"></span><span id="kpi-ticket-nota">—</span></div>
+      </article>
+      <article class="kpi kpi-sky">
+        <div class="kpi-top"><span class="kpi-label">Margem bruta</span><span class="kpi-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span></div>
+        <p class="kpi-value" id="kpi-margem">0%</p>
+        <div class="kpi-foot"><span class="dot dot-sky"></span><span id="kpi-margem-nota">—</span><svg class="spark" id="spark-margem" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg></div>
+      </article>
+    </section>
+
+    <section id="visao-geral" class="grid-12">
+      <section class="surface panel span-8">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Evolução mensal</h2><p class="panel-sub">Faturamento mês a mês, com o período selecionado em destaque.</p></div>
+        </header>
+        <div class="chart-toolbar">
+          <div class="segmented" id="metrica" role="group" aria-label="Métrica do gráfico">
+            <button type="button" data-metrica="total" class="active">Faturamento</button>
+            <button type="button" data-metrica="lucro">Lucro estimado</button>
+          </div>
+          <div class="chart-legend">
+            <span><i class="dot dot-lav"></i><span id="legenda-metrica">Faturamento</span></span>
+            <span><i class="line-swatch"></i>média do período</span>
+            <span class="badge badge-butter" id="melhor-mes-badge" hidden>Melhor: —</span>
+          </div>
+        </div>
+        <div class="chart-scroll">
+          <div class="chart-box">
+            <svg id="revenue" viewBox="0 0 860 330" role="img" aria-label="Evolução mensal do faturamento">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a48be6" stop-opacity=".32"/>
+                  <stop offset="100%" stop-color="#a48be6" stop-opacity=".02"/>
+                </linearGradient>
+              </defs>
+              <g id="chart-body"></g>
+              <rect id="chart-overlay" x="66" y="18" width="776" height="274" fill="transparent" style="cursor:pointer"></rect>
+            </svg>
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+          </div>
+        </div>
+        <p class="chart-hint">Passe o mouse para detalhar · clique em um mês para filtrar o período</p>
+      </section>
+
+      <section class="surface panel span-4">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Participação por categoria</h2><p class="panel-sub">Onde o faturamento se concentra.</p></div>
+        </header>
+        <div class="donut-wrap" id="donut-wrap">
+          <svg viewBox="0 0 220 220" class="donut" role="img" aria-label="Participação do faturamento por categoria">
+            <circle cx="110" cy="110" r="86" fill="none" stroke="#f3eff9" stroke-width="26"/>
+            <g transform="rotate(-90 110 110)" id="donut-segments"></g>
+          </svg>
+          <div class="donut-center">
+            <span class="donut-center-label" id="donut-label">Faturamento</span>
+            <span class="donut-center-value" id="donut-value">R$ 0</span>
+            <span class="donut-center-sub" id="donut-sub">5 categorias</span>
+          </div>
+        </div>
+        <div class="donut-legend" id="donut-legend"></div>
+        <p class="mini-hint center" id="donut-hint">Clique em uma fatia para filtrar</p>
+      </section>
+
+      <section class="surface panel span-5">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Faturamento por região</h2><p class="panel-sub">Comparação direta entre as cinco praças.</p></div>
+        </header>
+        <div class="region-list" id="region-list"></div>
+        <p class="mini-hint" id="region-hint">Clique em uma região para isolar o recorte</p>
+      </section>
+
+      <section class="surface panel span-7">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Ranking de vendedores</h2><p class="panel-sub">Faturamento no recorte e progresso sobre a meta mensal.</p></div>
+        </header>
+        <div class="seller-list" id="seller-list"></div>
+        <p class="mini-hint" id="seller-hint">Progresso sobre a meta mensal ilustrativa.</p>
+      </section>
+    </section>
+
+    <section id="produtos" class="grid-12">
+      <section class="surface panel span-7">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Produtos mais vendidos</h2><p class="panel-sub">Ranking por quantidade vendida no recorte.</p></div>
+        </header>
+        <div class="product-list" id="product-list"></div>
+      </section>
+
+      <section class="surface panel span-5">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Estoque</h2><p class="panel-sub">Itens no ou abaixo do mínimo pedem reposição.</p></div>
+        </header>
+        <div class="stock-head">
+          <span class="badge" id="stock-badge">0 para repor</span>
+          <div class="segmented">
+            <button type="button" data-alertas="false" class="active">Todos</button>
+            <button type="button" data-alertas="true">Alertas</button>
+          </div>
+        </div>
+        <div class="stock-list" id="stock-list"></div>
+        <p class="mini-hint" id="stock-hint">—</p>
+      </section>
+    </section>
+
+    <section id="vendas">
+      <section class="surface panel">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Vendas registradas</h2><p class="panel-sub">A base completa do laboratório, com busca, ordenação e paginação.</p></div>
+        </header>
+        <div class="table-toolbar">
+          <label class="search">
+            <span class="sr-only">Buscar vendas</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="busca" type="search" placeholder="Buscar por venda, cliente, produto, vendedor..." autocomplete="off">
+          </label>
+          <span class="badge badge-soft" id="tabela-count">250 vendas</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="export-tabela">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span class="btn-label">Exportar recorte</span>
+          </button>
+        </div>
+        <div class="table-scroll">
+          <table class="sales-table">
+            <thead>
+              <tr>
+                <th>Venda</th>
+                <th><button type="button" class="sort-btn" data-sort="data">Data<span class="sort-ind">↕</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="clienteNome">Cliente<span class="sort-ind">↕</span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="produtoNome">Produto<span class="sort-ind">↕</span></button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="qtd">Qtd<span class="sort-ind">↕</span></button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="total">Total<span class="sort-ind">↕</span></button></th>
+                <th class="col-lg">Categoria</th>
+                <th class="num col-md">Desc.</th>
+                <th class="col-xl">Vendedor</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-body"></tbody>
+          </table>
+          <div class="table-empty" id="tabela-empty" hidden>
+            <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+            <p>Nenhuma venda encontrada</p>
+            <span>Ajuste a busca ou limpe os filtros para ver mais resultados.</span>
+          </div>
+        </div>
+        <div class="table-foot">
+          <p id="tabela-info">Mostrando 1–8 de 250</p>
+          <div class="pager">
+            <button type="button" class="pager-btn" id="pag-prev" aria-label="Página anterior">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span id="pag-info">Página 1 de 32</span>
+            <button type="button" class="pager-btn" id="pag-next" aria-label="Próxima página">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="insights">
+      <section class="surface panel">
+        <header class="panel-head">
+          <div><h2 class="panel-title">Conclusões e recomendações</h2><p class="panel-sub">Leitura automática do recorte selecionado, pronta para levar à gestão.</p></div>
+          <span class="badge badge-soft" id="insights-count">250 vendas analisadas</span>
+        </header>
+        <div class="insights-grid">
+          <div>
+            <p class="eyebrow">Conclusões da análise</p>
+            <div class="insight-list" id="conclusoes"></div>
+          </div>
+          <div>
+            <p class="eyebrow eyebrow-peach">Recomendações para a gestão</p>
+            <div class="insight-list" id="recomendacoes"></div>
+            <div class="insight-note">As conclusões usam os filtros ativos e são recalculadas a cada clique. Metas e dados são fictícios, do Laboratório Excel + IA.</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <svg class="brand-mark brand-mark-sm" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="15" cy="15" r="9" fill="#b9a7f0"/><circle cx="25" cy="15" r="9" fill="#f6b79a" opacity=".88"/>
+          <circle cx="15" cy="25" r="9" fill="#9fd9c0"/><circle cx="25" cy="25" r="9" fill="#a9cdeb" opacity=".92"/>
+          <circle cx="20" cy="20" r="4.4" fill="#faf7f3"/>
+        </svg>
+        <p>Painel executivo da Loja Modelo · dados fictícios do Laboratório Excel + IA</p>
+      </div>
+      <p>250 vendas de 2025 · <span id="footer-recorte">250</span> no recorte atual</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+  const VENDAS = [{"id":"VDA0001","data":"2025-01-17","mes":1,"dia":17,"cliente":"C007","clienteNome":"Cliente 07","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":159,"lucro":75},{"id":"VDA0002","data":"2025-06-11","mes":6,"dia":11,"cliente":"C029","clienteNome":"Cliente 29","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":2308.6,"lucro":728.6},{"id":"VDA0003","data":"2025-08-23","mes":8,"dia":23,"cliente":"C024","clienteNome":"Cliente 24","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":179.9,"lucro":87.9},{"id":"VDA0004","data":"2025-10-03","mes":10,"dia":3,"cliente":"C029","clienteNome":"Cliente 29","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":968.06,"lucro":308.06},{"id":"VDA0005","data":"2025-07-24","mes":7,"dia":24,"cliente":"C017","clienteNome":"Cliente 17","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1299,"lucro":329},{"id":"VDA0006","data":"2025-02-16","mes":2,"dia":16,"cliente":"C021","clienteNome":"Cliente 21","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":269.7,"lucro":155.7},{"id":"VDA0007","data":"2025-12-15","mes":12,"dia":15,"cliente":"C013","clienteNome":"Cliente 13","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":269.66,"lucro":139.66},{"id":"VDA0008","data":"2025-08-28","mes":8,"dia":28,"cliente":"C028","clienteNome":"Cliente 28","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":47.4,"lucro":31.4},{"id":"VDA0009","data":"2025-12-15","mes":12,"dia":15,"cliente":"C025","clienteNome":"Cliente 25","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1708.1,"lucro":408.1},{"id":"VDA0010","data":"2025-11-25","mes":11,"dia":25,"cliente":"C006","clienteNome":"Cliente 06","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":154.23,"lucro":70.23},{"id":"VDA0011","data":"2025-01-02","mes":1,"dia":2,"cliente":"C017","clienteNome":"Cliente 17","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":4,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1996,"lucro":676},{"id":"VDA0012","data":"2025-11-17","mes":11,"dia":17,"cliente":"C020","clienteNome":"Cliente 20","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":3,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1678.65,"lucro":448.65},{"id":"VDA0013","data":"2025-03-20","mes":3,"dia":20,"cliente":"C025","clienteNome":"Cliente 25","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":2468.1,"lucro":528.1},{"id":"VDA0014","data":"2025-01-01","mes":1,"dia":1,"cliente":"C004","clienteNome":"Cliente 04","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":499,"lucro":189},{"id":"VDA0015","data":"2025-06-07","mes":6,"dia":7,"cliente":"C003","clienteNome":"Cliente 03","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":741,"lucro":231},{"id":"VDA0016","data":"2025-09-06","mes":9,"dia":6,"cliente":"C025","clienteNome":"Cliente 25","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":949.62,"lucro":369.62},{"id":"VDA0017","data":"2025-03-07","mes":3,"dia":7,"cliente":"C009","clienteNome":"Cliente 09","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":396,"lucro":228},{"id":"VDA0018","data":"2025-11-07","mes":11,"dia":7,"cliente":"C025","clienteNome":"Cliente 25","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":528.2,"lucro":268.2},{"id":"VDA0019","data":"2025-12-20","mes":12,"dia":20,"cliente":"C022","clienteNome":"Cliente 22","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":2308.6,"lucro":728.6},{"id":"VDA0020","data":"2025-07-11","mes":7,"dia":11,"cliente":"C004","clienteNome":"Cliente 04","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":3,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":5526.09,"lucro":1266.09},{"id":"VDA0021","data":"2025-04-26","mes":4,"dia":26,"cliente":"C018","clienteNome":"Cliente 18","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":237.41,"lucro":92.41},{"id":"VDA0022","data":"2025-10-29","mes":10,"dia":29,"cliente":"C021","clienteNome":"Cliente 21","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":702,"lucro":192},{"id":"VDA0023","data":"2025-04-28","mes":4,"dia":28,"cliente":"C003","clienteNome":"Cliente 03","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":749.7,"lucro":314.7},{"id":"VDA0024","data":"2025-05-02","mes":5,"dia":2,"cliente":"C018","clienteNome":"Cliente 18","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":998,"lucro":338},{"id":"VDA0025","data":"2025-10-20","mes":10,"dia":20,"cliente":"C026","clienteNome":"Cliente 26","produto":"P019","produtoNome":"Roteador Wi-Fi","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":319.13,"lucro":109.13},{"id":"VDA0026","data":"2025-04-08","mes":4,"dia":8,"cliente":"C012","clienteNome":"Cliente 12","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":872.03,"lucro":222.03},{"id":"VDA0027","data":"2025-07-30","mes":7,"dia":30,"cliente":"C022","clienteNome":"Cliente 22","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":3,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":5697,"lucro":1437},{"id":"VDA0028","data":"2025-11-27","mes":11,"dia":27,"cliente":"C011","clienteNome":"Cliente 11","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":809.1,"lucro":159.1},{"id":"VDA0029","data":"2025-05-08","mes":5,"dia":8,"cliente":"C005","clienteNome":"Cliente 05","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1154.3,"lucro":364.3},{"id":"VDA0030","data":"2025-04-04","mes":4,"dia":4,"cliente":"C015","clienteNome":"Cliente 15","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":499,"lucro":169},{"id":"VDA0031","data":"2025-02-20","mes":2,"dia":20,"cliente":"C027","clienteNome":"Cliente 27","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":170.81,"lucro":94.81},{"id":"VDA0032","data":"2025-02-17","mes":2,"dia":17,"cliente":"C016","clienteNome":"Cliente 16","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":756.6,"lucro":246.6},{"id":"VDA0033","data":"2025-07-25","mes":7,"dia":25,"cliente":"C013","clienteNome":"Cliente 13","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":89.9,"lucro":51.9},{"id":"VDA0034","data":"2025-08-21","mes":8,"dia":21,"cliente":"C026","clienteNome":"Cliente 26","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":530.1,"lucro":120.1},{"id":"VDA0035","data":"2025-12-05","mes":12,"dia":5,"cliente":"C007","clienteNome":"Cliente 07","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":99,"lucro":57},{"id":"VDA0036","data":"2025-10-24","mes":10,"dia":24,"cliente":"C002","clienteNome":"Cliente 02","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1499,"lucro":379},{"id":"VDA0037","data":"2025-10-27","mes":10,"dia":27,"cliente":"C006","clienteNome":"Cliente 06","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":94.05,"lucro":52.05},{"id":"VDA0038","data":"2025-09-18","mes":9,"dia":18,"cliente":"C020","clienteNome":"Cliente 20","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":749.7,"lucro":314.7},{"id":"VDA0039","data":"2025-12-12","mes":12,"dia":12,"cliente":"C008","clienteNome":"Cliente 08","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":741,"lucro":231},{"id":"VDA0040","data":"2025-11-01","mes":11,"dia":1,"cliente":"C022","clienteNome":"Cliente 22","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":174.41,"lucro":98.41},{"id":"VDA0041","data":"2025-10-17","mes":10,"dia":17,"cliente":"C007","clienteNome":"Cliente 07","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":49.9,"lucro":33.9},{"id":"VDA0042","data":"2025-06-10","mes":6,"dia":10,"cliente":"C022","clienteNome":"Cliente 22","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":780,"lucro":270},{"id":"VDA0043","data":"2025-06-03","mes":6,"dia":3,"cliente":"C001","clienteNome":"Cliente 01","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1899,"lucro":479},{"id":"VDA0044","data":"2025-11-15","mes":11,"dia":15,"cliente":"C018","clienteNome":"Cliente 18","produto":"P019","produtoNome":"Roteador Wi-Fi","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":5,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1645,"lucro":595},{"id":"VDA0045","data":"2025-09-17","mes":9,"dia":17,"cliente":"C029","clienteNome":"Cliente 29","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":499,"lucro":169},{"id":"VDA0046","data":"2025-05-06","mes":5,"dia":6,"cliente":"C027","clienteNome":"Cliente 27","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1260.03,"lucro":290.03},{"id":"VDA0047","data":"2025-12-27","mes":12,"dia":27,"cliente":"C017","clienteNome":"Cliente 17","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1060.2,"lucro":240.2},{"id":"VDA0048","data":"2025-12-08","mes":12,"dia":8,"cliente":"C004","clienteNome":"Cliente 04","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1349.1,"lucro":229.1},{"id":"VDA0049","data":"2025-05-16","mes":5,"dia":16,"cliente":"C018","clienteNome":"Cliente 18","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":3,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":2427.3,"lucro":477.3},{"id":"VDA0050","data":"2025-05-20","mes":5,"dia":20,"cliente":"C011","clienteNome":"Cliente 11","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1060.2,"lucro":240.2},{"id":"VDA0051","data":"2025-12-18","mes":12,"dia":18,"cliente":"C029","clienteNome":"Cliente 29","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":499,"lucro":169},{"id":"VDA0052","data":"2025-02-17","mes":2,"dia":17,"cliente":"C001","clienteNome":"Cliente 01","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":417,"lucro":222},{"id":"VDA0053","data":"2025-03-08","mes":3,"dia":8,"cliente":"C018","clienteNome":"Cliente 18","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":484.03,"lucro":154.03},{"id":"VDA0054","data":"2025-08-07","mes":8,"dia":7,"cliente":"C029","clienteNome":"Cliente 29","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1499,"lucro":379},{"id":"VDA0055","data":"2025-03-18","mes":3,"dia":18,"cliente":"C019","clienteNome":"Cliente 19","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1499,"lucro":379},{"id":"VDA0056","data":"2025-03-17","mes":3,"dia":17,"cliente":"C012","clienteNome":"Cliente 12","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":139,"lucro":74},{"id":"VDA0057","data":"2025-07-03","mes":7,"dia":3,"cliente":"C004","clienteNome":"Cliente 04","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":2142,"lucro":562},{"id":"VDA0058","data":"2025-10-14","mes":10,"dia":14,"cliente":"C005","clienteNome":"Cliente 05","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":4,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":500.4,"lucro":240.4},{"id":"VDA0059","data":"2025-03-25","mes":3,"dia":25,"cliente":"C006","clienteNome":"Cliente 06","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":657,"lucro":282},{"id":"VDA0060","data":"2025-06-20","mes":6,"dia":20,"cliente":"C026","clienteNome":"Cliente 26","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":3,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":375.3,"lucro":180.3},{"id":"VDA0061","data":"2025-05-17","mes":5,"dia":17,"cliente":"C013","clienteNome":"Cliente 13","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":438,"lucro":188},{"id":"VDA0062","data":"2025-08-29","mes":8,"dia":29,"cliente":"C012","clienteNome":"Cliente 12","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":756.6,"lucro":246.6},{"id":"VDA0063","data":"2025-04-27","mes":4,"dia":27,"cliente":"C013","clienteNome":"Cliente 13","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":780,"lucro":270},{"id":"VDA0064","data":"2025-05-23","mes":5,"dia":23,"cliente":"C012","clienteNome":"Cliente 12","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":999.6,"lucro":419.6},{"id":"VDA0065","data":"2025-09-18","mes":9,"dia":18,"cliente":"C011","clienteNome":"Cliente 11","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":359.1,"lucro":169.1},{"id":"VDA0066","data":"2025-03-01","mes":3,"dia":1,"cliente":"C002","clienteNome":"Cliente 02","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":499,"lucro":169},{"id":"VDA0067","data":"2025-11-02","mes":11,"dia":2,"cliente":"C014","clienteNome":"Cliente 14","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":139,"lucro":74},{"id":"VDA0068","data":"2025-09-19","mes":9,"dia":19,"cliente":"C007","clienteNome":"Cliente 07","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":854.05,"lucro":204.05},{"id":"VDA0069","data":"2025-01-23","mes":1,"dia":23,"cliente":"C022","clienteNome":"Cliente 22","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":132.05,"lucro":67.05},{"id":"VDA0070","data":"2025-12-10","mes":12,"dia":10,"cliente":"C022","clienteNome":"Cliente 22","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1190,"lucro":400},{"id":"VDA0071","data":"2025-11-16","mes":11,"dia":16,"cliente":"C024","clienteNome":"Cliente 24","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":318,"lucro":150},{"id":"VDA0072","data":"2025-09-17","mes":9,"dia":17,"cliente":"C013","clienteNome":"Cliente 13","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1178,"lucro":358},{"id":"VDA0073","data":"2025-06-01","mes":6,"dia":1,"cliente":"C022","clienteNome":"Cliente 22","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1454.03,"lucro":334.03},{"id":"VDA0074","data":"2025-12-13","mes":12,"dia":13,"cliente":"C013","clienteNome":"Cliente 13","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":438,"lucro":188},{"id":"VDA0075","data":"2025-01-01","mes":1,"dia":1,"cliente":"C026","clienteNome":"Cliente 26","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":571.33,"lucro":161.33},{"id":"VDA0076","data":"2025-11-07","mes":11,"dia":7,"cliente":"C022","clienteNome":"Cliente 22","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":154.23,"lucro":70.23},{"id":"VDA0077","data":"2025-09-19","mes":9,"dia":19,"cliente":"C006","clienteNome":"Cliente 06","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":178.2,"lucro":94.2},{"id":"VDA0078","data":"2025-02-13","mes":2,"dia":13,"cliente":"C020","clienteNome":"Cliente 20","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":530.1,"lucro":120.1},{"id":"VDA0079","data":"2025-02-17","mes":2,"dia":17,"cliente":"C026","clienteNome":"Cliente 26","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1560,"lucro":540},{"id":"VDA0080","data":"2025-03-17","mes":3,"dia":17,"cliente":"C020","clienteNome":"Cliente 20","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":4074,"lucro":724},{"id":"VDA0081","data":"2025-08-22","mes":8,"dia":22,"cliente":"C007","clienteNome":"Cliente 07","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":3,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":396.15,"lucro":201.15},{"id":"VDA0082","data":"2025-12-23","mes":12,"dia":23,"cliente":"C005","clienteNome":"Cliente 05","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":189,"lucro":94},{"id":"VDA0083","data":"2025-12-19","mes":12,"dia":19,"cliente":"C025","clienteNome":"Cliente 25","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":3,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":12600,"lucro":2550},{"id":"VDA0084","data":"2025-04-23","mes":4,"dia":23,"cliente":"C017","clienteNome":"Cliente 17","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":3,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":591.3,"lucro":216.3},{"id":"VDA0085","data":"2025-01-26","mes":1,"dia":26,"cliente":"C015","clienteNome":"Cliente 15","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1499,"lucro":379},{"id":"VDA0086","data":"2025-08-26","mes":8,"dia":26,"cliente":"C011","clienteNome":"Cliente 11","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":5,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":237.02,"lucro":157.02},{"id":"VDA0087","data":"2025-11-10","mes":11,"dia":10,"cliente":"C015","clienteNome":"Cliente 15","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":47.4,"lucro":31.4},{"id":"VDA0088","data":"2025-09-01","mes":9,"dia":1,"cliente":"C027","clienteNome":"Cliente 27","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1899,"lucro":479},{"id":"VDA0089","data":"2025-05-22","mes":5,"dia":22,"cliente":"C009","clienteNome":"Cliente 09","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":49.9,"lucro":33.9},{"id":"VDA0090","data":"2025-02-09","mes":2,"dia":9,"cliente":"C011","clienteNome":"Cliente 11","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":589,"lucro":179},{"id":"VDA0091","data":"2025-02-11","mes":2,"dia":11,"cliente":"C023","clienteNome":"Cliente 23","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":174.5,"lucro":82.5},{"id":"VDA0092","data":"2025-12-28","mes":12,"dia":28,"cliente":"C011","clienteNome":"Cliente 11","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1154.3,"lucro":364.3},{"id":"VDA0093","data":"2025-08-27","mes":8,"dia":27,"cliente":"C013","clienteNome":"Cliente 13","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":134.83,"lucro":69.83},{"id":"VDA0094","data":"2025-12-23","mes":12,"dia":23,"cliente":"C013","clienteNome":"Cliente 13","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":11970,"lucro":1920},{"id":"VDA0095","data":"2025-01-04","mes":1,"dia":4,"cliente":"C028","clienteNome":"Cliente 28","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1260.03,"lucro":290.03},{"id":"VDA0096","data":"2025-10-03","mes":10,"dia":3,"cliente":"C016","clienteNome":"Cliente 16","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":2998,"lucro":758},{"id":"VDA0097","data":"2025-05-20","mes":5,"dia":20,"cliente":"C011","clienteNome":"Cliente 11","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":134.83,"lucro":69.83},{"id":"VDA0098","data":"2025-12-14","mes":12,"dia":14,"cliente":"C030","clienteNome":"Cliente 30","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":366.66,"lucro":176.66},{"id":"VDA0099","data":"2025-11-15","mes":11,"dia":15,"cliente":"C019","clienteNome":"Cliente 19","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1454.03,"lucro":334.03},{"id":"VDA0100","data":"2025-12-06","mes":12,"dia":6,"cliente":"C005","clienteNome":"Cliente 05","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":4074,"lucro":724},{"id":"VDA0101","data":"2025-04-04","mes":4,"dia":4,"cliente":"C007","clienteNome":"Cliente 07","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":89.9,"lucro":51.9},{"id":"VDA0102","data":"2025-06-17","mes":6,"dia":17,"cliente":"C009","clienteNome":"Cliente 09","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":308.46,"lucro":140.46},{"id":"VDA0103","data":"2025-05-10","mes":5,"dia":10,"cliente":"C018","clienteNome":"Cliente 18","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":224.91,"lucro":79.91},{"id":"VDA0104","data":"2025-06-29","mes":6,"dia":29,"cliente":"C002","clienteNome":"Cliente 02","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1404,"lucro":384},{"id":"VDA0105","data":"2025-05-07","mes":5,"dia":7,"cliente":"C005","clienteNome":"Cliente 05","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":3391.5,"lucro":1021.5},{"id":"VDA0106","data":"2025-03-06","mes":3,"dia":6,"cliente":"C007","clienteNome":"Cliente 07","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":188.1,"lucro":104.1},{"id":"VDA0107","data":"2025-12-25","mes":12,"dia":25,"cliente":"C020","clienteNome":"Cliente 20","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":998,"lucro":338},{"id":"VDA0108","data":"2025-02-28","mes":2,"dia":28,"cliente":"C019","clienteNome":"Cliente 19","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":4,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":876,"lucro":376},{"id":"VDA0109","data":"2025-06-09","mes":6,"dia":9,"cliente":"C013","clienteNome":"Cliente 13","produto":"P019","produtoNome":"Roteador Wi-Fi","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":638.26,"lucro":218.26},{"id":"VDA0110","data":"2025-04-12","mes":4,"dia":12,"cliente":"C008","clienteNome":"Cliente 08","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":449.82,"lucro":159.82},{"id":"VDA0111","data":"2025-12-23","mes":12,"dia":23,"cliente":"C026","clienteNome":"Cliente 26","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":3,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1678.65,"lucro":448.65},{"id":"VDA0112","data":"2025-10-17","mes":10,"dia":17,"cliente":"C022","clienteNome":"Cliente 22","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":87.2,"lucro":49.2},{"id":"VDA0113","data":"2025-02-05","mes":2,"dia":5,"cliente":"C028","clienteNome":"Cliente 28","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":99.8,"lucro":67.8},{"id":"VDA0114","data":"2025-09-08","mes":9,"dia":8,"cliente":"C021","clienteNome":"Cliente 21","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":899,"lucro":249},{"id":"VDA0115","data":"2025-12-29","mes":12,"dia":29,"cliente":"C017","clienteNome":"Cliente 17","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":161.91,"lucro":69.91},{"id":"VDA0116","data":"2025-05-19","mes":5,"dia":19,"cliente":"C025","clienteNome":"Cliente 25","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1422.15,"lucro":492.15},{"id":"VDA0117","data":"2025-08-27","mes":8,"dia":27,"cliente":"C009","clienteNome":"Cliente 09","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":396.15,"lucro":201.15},{"id":"VDA0118","data":"2025-05-06","mes":5,"dia":6,"cliente":"C008","clienteNome":"Cliente 08","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":242.4,"lucro":97.4},{"id":"VDA0119","data":"2025-10-19","mes":10,"dia":19,"cliente":"C001","clienteNome":"Cliente 01","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"São Paulo","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":998,"lucro":378},{"id":"VDA0120","data":"2025-06-16","mes":6,"dia":16,"cliente":"C026","clienteNome":"Cliente 26","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":219,"lucro":94},{"id":"VDA0121","data":"2025-06-24","mes":6,"dia":24,"cliente":"C029","clienteNome":"Cliente 29","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":3,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1347.3,"lucro":357.3},{"id":"VDA0122","data":"2025-10-12","mes":10,"dia":12,"cliente":"C003","clienteNome":"Cliente 03","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":4200,"lucro":850},{"id":"VDA0123","data":"2025-07-28","mes":7,"dia":28,"cliente":"C023","clienteNome":"Cliente 23","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":198,"lucro":114},{"id":"VDA0124","data":"2025-11-27","mes":11,"dia":27,"cliente":"C003","clienteNome":"Cliente 03","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":99,"lucro":57},{"id":"VDA0125","data":"2025-04-24","mes":4,"dia":24,"cliente":"C022","clienteNome":"Cliente 22","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":378,"lucro":188},{"id":"VDA0126","data":"2025-07-08","mes":7,"dia":8,"cliente":"C014","clienteNome":"Cliente 14","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":198,"lucro":114},{"id":"VDA0127","data":"2025-10-09","mes":10,"dia":9,"cliente":"C009","clienteNome":"Cliente 09","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":154.23,"lucro":70.23},{"id":"VDA0128","data":"2025-05-09","mes":5,"dia":9,"cliente":"C011","clienteNome":"Cliente 11","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":780,"lucro":270},{"id":"VDA0129","data":"2025-10-02","mes":10,"dia":2,"cliente":"C016","clienteNome":"Cliente 16","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":197.1,"lucro":72.1},{"id":"VDA0130","data":"2025-10-29","mes":10,"dia":29,"cliente":"C027","clienteNome":"Cliente 27","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":99.8,"lucro":67.8},{"id":"VDA0131","data":"2025-06-01","mes":6,"dia":1,"cliente":"C001","clienteNome":"Cliente 01","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":780,"lucro":270},{"id":"VDA0132","data":"2025-10-01","mes":10,"dia":1,"cliente":"C018","clienteNome":"Cliente 18","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":179.9,"lucro":87.9},{"id":"VDA0133","data":"2025-12-24","mes":12,"dia":24,"cliente":"C004","clienteNome":"Cliente 04","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":349.01,"lucro":165.01},{"id":"VDA0134","data":"2025-10-21","mes":10,"dia":21,"cliente":"C011","clienteNome":"Cliente 11","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":571.33,"lucro":161.33},{"id":"VDA0135","data":"2025-01-27","mes":1,"dia":27,"cliente":"C004","clienteNome":"Cliente 04","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":4,"desconto":3.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1936.12,"lucro":616.12},{"id":"VDA0136","data":"2025-07-25","mes":7,"dia":25,"cliente":"C022","clienteNome":"Cliente 22","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":89.1,"lucro":47.1},{"id":"VDA0137","data":"2025-03-19","mes":3,"dia":19,"cliente":"C003","clienteNome":"Cliente 03","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":539.7,"lucro":263.7},{"id":"VDA0138","data":"2025-03-02","mes":3,"dia":2,"cliente":"C020","clienteNome":"Cliente 20","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":2848.1,"lucro":608.1},{"id":"VDA0139","data":"2025-04-26","mes":4,"dia":26,"cliente":"C010","clienteNome":"Cliente 10","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":48.4,"lucro":32.4},{"id":"VDA0140","data":"2025-08-08","mes":8,"dia":8,"cliente":"C020","clienteNome":"Cliente 20","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1178,"lucro":358},{"id":"VDA0141","data":"2025-02-20","mes":2,"dia":20,"cliente":"C022","clienteNome":"Cliente 22","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":2380,"lucro":800},{"id":"VDA0142","data":"2025-03-22","mes":3,"dia":22,"cliente":"C006","clienteNome":"Cliente 06","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":780,"lucro":270},{"id":"VDA0143","data":"2025-07-29","mes":7,"dia":29,"cliente":"C010","clienteNome":"Cliente 10","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"Santos","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":3684.06,"lucro":844.06},{"id":"VDA0144","data":"2025-04-29","mes":4,"dia":29,"cliente":"C028","clienteNome":"Cliente 28","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1060.2,"lucro":240.2},{"id":"VDA0145","data":"2025-02-06","mes":2,"dia":6,"cliente":"C019","clienteNome":"Cliente 19","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":4,"desconto":10.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":2808,"lucro":768},{"id":"VDA0146","data":"2025-04-12","mes":4,"dia":12,"cliente":"C021","clienteNome":"Cliente 21","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":139,"lucro":74},{"id":"VDA0147","data":"2025-05-17","mes":5,"dia":17,"cliente":"C026","clienteNome":"Cliente 26","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":179.9,"lucro":87.9},{"id":"VDA0148","data":"2025-11-01","mes":11,"dia":1,"cliente":"C004","clienteNome":"Cliente 04","produto":"P019","produtoNome":"Roteador Wi-Fi","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":4,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1276.52,"lucro":436.52},{"id":"VDA0149","data":"2025-12-19","mes":12,"dia":19,"cliente":"C017","clienteNome":"Cliente 17","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1178,"lucro":358},{"id":"VDA0150","data":"2025-09-10","mes":9,"dia":10,"cliente":"C029","clienteNome":"Cliente 29","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1899,"lucro":479},{"id":"VDA0151","data":"2025-06-15","mes":6,"dia":15,"cliente":"C008","clienteNome":"Cliente 08","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":499,"lucro":189},{"id":"VDA0152","data":"2025-10-22","mes":10,"dia":22,"cliente":"C027","clienteNome":"Cliente 27","produto":"P019","produtoNome":"Roteador Wi-Fi","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":4,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1184.4,"lucro":344.4},{"id":"VDA0153","data":"2025-10-23","mes":10,"dia":23,"cliente":"C016","clienteNome":"Cliente 16","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":179.8,"lucro":103.8},{"id":"VDA0154","data":"2025-11-30","mes":11,"dia":30,"cliente":"C019","clienteNome":"Cliente 19","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":5697,"lucro":1437},{"id":"VDA0155","data":"2025-11-22","mes":11,"dia":22,"cliente":"C012","clienteNome":"Cliente 12","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":384.12,"lucro":216.12},{"id":"VDA0156","data":"2025-06-20","mes":6,"dia":20,"cliente":"C011","clienteNome":"Cliente 11","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":318,"lucro":150},{"id":"VDA0157","data":"2025-12-22","mes":12,"dia":22,"cliente":"C027","clienteNome":"Cliente 27","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":96.03,"lucro":54.03},{"id":"VDA0158","data":"2025-01-19","mes":1,"dia":19,"cliente":"C011","clienteNome":"Cliente 11","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1899,"lucro":479},{"id":"VDA0159","data":"2025-07-26","mes":7,"dia":26,"cliente":"C022","clienteNome":"Cliente 22","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":3,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":149.7,"lucro":101.7},{"id":"VDA0160","data":"2025-08-25","mes":8,"dia":25,"cliente":"C012","clienteNome":"Cliente 12","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":132.05,"lucro":67.05},{"id":"VDA0161","data":"2025-09-13","mes":9,"dia":13,"cliente":"C009","clienteNome":"Cliente 09","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":3798,"lucro":958},{"id":"VDA0162","data":"2025-03-09","mes":3,"dia":9,"cliente":"C016","clienteNome":"Cliente 16","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":530.1,"lucro":120.1},{"id":"VDA0163","data":"2025-01-15","mes":1,"dia":15,"cliente":"C006","clienteNome":"Cliente 06","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":898.2,"lucro":278.2},{"id":"VDA0164","data":"2025-10-10","mes":10,"dia":10,"cliente":"C008","clienteNome":"Cliente 08","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":8400,"lucro":1700},{"id":"VDA0165","data":"2025-08-25","mes":8,"dia":25,"cliente":"C016","clienteNome":"Cliente 16","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1798,"lucro":498},{"id":"VDA0166","data":"2025-05-30","mes":5,"dia":30,"cliente":"C027","clienteNome":"Cliente 27","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":96.81,"lucro":64.81},{"id":"VDA0167","data":"2025-08-30","mes":8,"dia":30,"cliente":"C013","clienteNome":"Cliente 13","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":780,"lucro":270},{"id":"VDA0168","data":"2025-11-03","mes":11,"dia":3,"cliente":"C028","clienteNome":"Cliente 28","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":99.8,"lucro":67.8},{"id":"VDA0169","data":"2025-05-22","mes":5,"dia":22,"cliente":"C009","clienteNome":"Cliente 09","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":132.05,"lucro":67.05},{"id":"VDA0170","data":"2025-05-25","mes":5,"dia":25,"cliente":"C022","clienteNome":"Cliente 22","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1678.65,"lucro":448.65},{"id":"VDA0171","data":"2025-03-18","mes":3,"dia":18,"cliente":"C011","clienteNome":"Cliente 11","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1899,"lucro":479},{"id":"VDA0172","data":"2025-10-06","mes":10,"dia":6,"cliente":"C028","clienteNome":"Cliente 28","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":189,"lucro":94},{"id":"VDA0173","data":"2025-12-24","mes":12,"dia":24,"cliente":"C028","clienteNome":"Cliente 28","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1560,"lucro":540},{"id":"VDA0174","data":"2025-01-23","mes":1,"dia":23,"cliente":"C030","clienteNome":"Cliente 30","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":286.2,"lucro":118.2},{"id":"VDA0175","data":"2025-07-17","mes":7,"dia":17,"cliente":"C005","clienteNome":"Cliente 05","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":179.9,"lucro":87.9},{"id":"VDA0176","data":"2025-10-30","mes":10,"dia":30,"cliente":"C004","clienteNome":"Cliente 04","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":3,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":462.69,"lucro":210.69},{"id":"VDA0177","data":"2025-08-22","mes":8,"dia":22,"cliente":"C028","clienteNome":"Cliente 28","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":8148,"lucro":1448},{"id":"VDA0178","data":"2025-03-21","mes":3,"dia":21,"cliente":"C011","clienteNome":"Cliente 11","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":249.9,"lucro":104.9},{"id":"VDA0179","data":"2025-12-21","mes":12,"dia":21,"cliente":"C028","clienteNome":"Cliente 28","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":378,"lucro":188},{"id":"VDA0180","data":"2025-10-01","mes":10,"dia":1,"cliente":"C023","clienteNome":"Cliente 23","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":4,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":680.4,"lucro":300.4},{"id":"VDA0181","data":"2025-10-05","mes":10,"dia":5,"cliente":"C021","clienteNome":"Cliente 21","produto":"P002","produtoNome":"Mouse sem fio","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":179.8,"lucro":103.8},{"id":"VDA0182","data":"2025-05-28","mes":5,"dia":28,"cliente":"C004","clienteNome":"Cliente 04","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1513.2,"lucro":493.2},{"id":"VDA0183","data":"2025-12-27","mes":12,"dia":27,"cliente":"C010","clienteNome":"Cliente 10","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":809.1,"lucro":159.1},{"id":"VDA0184","data":"2025-01-24","mes":1,"dia":24,"cliente":"C012","clienteNome":"Cliente 12","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":318,"lucro":150},{"id":"VDA0185","data":"2025-08-09","mes":8,"dia":9,"cliente":"C019","clienteNome":"Cliente 19","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":174.5,"lucro":82.5},{"id":"VDA0186","data":"2025-04-03","mes":4,"dia":3,"cliente":"C028","clienteNome":"Cliente 28","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":208.05,"lucro":83.05},{"id":"VDA0187","data":"2025-11-14","mes":11,"dia":14,"cliente":"C005","clienteNome":"Cliente 05","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":741,"lucro":231},{"id":"VDA0188","data":"2025-08-25","mes":8,"dia":25,"cliente":"C001","clienteNome":"Cliente 01","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":449.1,"lucro":119.1},{"id":"VDA0189","data":"2025-05-28","mes":5,"dia":28,"cliente":"C012","clienteNome":"Cliente 12","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":1454.03,"lucro":334.03},{"id":"VDA0190","data":"2025-06-03","mes":6,"dia":3,"cliente":"C028","clienteNome":"Cliente 28","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":2,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":269.66,"lucro":139.66},{"id":"VDA0191","data":"2025-04-12","mes":4,"dia":12,"cliente":"C008","clienteNome":"Cliente 08","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":3,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":567,"lucro":282},{"id":"VDA0192","data":"2025-10-20","mes":10,"dia":20,"cliente":"C010","clienteNome":"Cliente 10","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":2338.2,"lucro":398.2},{"id":"VDA0193","data":"2025-12-04","mes":12,"dia":4,"cliente":"C028","clienteNome":"Cliente 28","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":179.55,"lucro":84.55},{"id":"VDA0194","data":"2025-01-26","mes":1,"dia":26,"cliente":"C025","clienteNome":"Cliente 25","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":998,"lucro":378},{"id":"VDA0195","data":"2025-11-07","mes":11,"dia":7,"cliente":"C020","clienteNome":"Cliente 20","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1299,"lucro":329},{"id":"VDA0196","data":"2025-12-14","mes":12,"dia":14,"cliente":"C021","clienteNome":"Cliente 21","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":323.82,"lucro":139.82},{"id":"VDA0197","data":"2025-06-08","mes":6,"dia":8,"cliente":"C024","clienteNome":"Cliente 24","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1899,"lucro":479},{"id":"VDA0198","data":"2025-02-16","mes":2,"dia":16,"cliente":"C006","clienteNome":"Cliente 06","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":571.33,"lucro":161.33},{"id":"VDA0199","data":"2025-03-09","mes":3,"dia":9,"cliente":"C017","clienteNome":"Cliente 17","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":3,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":4497,"lucro":1137},{"id":"VDA0200","data":"2025-05-20","mes":5,"dia":20,"cliente":"C026","clienteNome":"Cliente 26","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":212.43,"lucro":87.43},{"id":"VDA0201","data":"2025-06-23","mes":6,"dia":23,"cliente":"C005","clienteNome":"Cliente 05","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":899,"lucro":249},{"id":"VDA0202","data":"2025-12-13","mes":12,"dia":13,"cliente":"C012","clienteNome":"Cliente 12","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":4,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":718.2,"lucro":338.2},{"id":"VDA0203","data":"2025-07-22","mes":7,"dia":22,"cliente":"C015","clienteNome":"Cliente 15","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":4200,"lucro":850},{"id":"VDA0204","data":"2025-12-11","mes":12,"dia":11,"cliente":"C012","clienteNome":"Cliente 12","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":898.2,"lucro":238.2},{"id":"VDA0205","data":"2025-12-12","mes":12,"dia":12,"cliente":"C029","clienteNome":"Cliente 29","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":741,"lucro":231},{"id":"VDA0206","data":"2025-06-17","mes":6,"dia":17,"cliente":"C021","clienteNome":"Cliente 21","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":499,"lucro":189},{"id":"VDA0207","data":"2025-12-25","mes":12,"dia":25,"cliente":"C005","clienteNome":"Cliente 05","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1178,"lucro":358},{"id":"VDA0208","data":"2025-01-20","mes":1,"dia":20,"cliente":"C004","clienteNome":"Cliente 04","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":5,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":2945,"lucro":895},{"id":"VDA0209","data":"2025-10-03","mes":10,"dia":3,"cliente":"C022","clienteNome":"Cliente 22","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":179.9,"lucro":87.9},{"id":"VDA0210","data":"2025-12-23","mes":12,"dia":23,"cliente":"C024","clienteNome":"Cliente 24","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1349.1,"lucro":229.1},{"id":"VDA0211","data":"2025-08-01","mes":8,"dia":1,"cliente":"C014","clienteNome":"Cliente 14","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":2562.15,"lucro":612.15},{"id":"VDA0212","data":"2025-01-17","mes":1,"dia":17,"cliente":"C008","clienteNome":"Cliente 08","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1260.03,"lucro":290.03},{"id":"VDA0213","data":"2025-02-20","mes":2,"dia":20,"cliente":"C012","clienteNome":"Cliente 12","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1169.1,"lucro":199.1},{"id":"VDA0214","data":"2025-07-23","mes":7,"dia":23,"cliente":"C028","clienteNome":"Cliente 28","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":499,"lucro":169},{"id":"VDA0215","data":"2025-02-16","mes":2,"dia":16,"cliente":"C001","clienteNome":"Cliente 01","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"São Paulo","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":2261,"lucro":681},{"id":"VDA0216","data":"2025-06-20","mes":6,"dia":20,"cliente":"C007","clienteNome":"Cliente 07","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":5,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":3705,"lucro":1155},{"id":"VDA0217","data":"2025-10-11","mes":10,"dia":11,"cliente":"C011","clienteNome":"Cliente 11","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":2380,"lucro":800},{"id":"VDA0218","data":"2025-11-02","mes":11,"dia":2,"cliente":"C005","clienteNome":"Cliente 05","produto":"P001","produtoNome":"Notebook Pro 14","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":4200,"lucro":850},{"id":"VDA0219","data":"2025-05-09","mes":5,"dia":9,"cliente":"C005","clienteNome":"Cliente 05","produto":"P006","produtoNome":"Webcam HD","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V01","vendedorNome":"Ana Souza","total":219,"lucro":94},{"id":"VDA0220","data":"2025-07-03","mes":7,"dia":3,"cliente":"C006","clienteNome":"Cliente 06","produto":"P008","produtoNome":"Mesa de escritório","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1560,"lucro":540},{"id":"VDA0221","data":"2025-01-27","mes":1,"dia":27,"cliente":"C004","clienteNome":"Cliente 04","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":341.81,"lucro":157.81},{"id":"VDA0222","data":"2025-02-02","mes":2,"dia":2,"cliente":"C017","clienteNome":"Cliente 17","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":99,"lucro":57},{"id":"VDA0223","data":"2025-02-25","mes":2,"dia":25,"cliente":"C002","clienteNome":"Cliente 02","produto":"P015","produtoNome":"Smartphone intermediário","categoria":"Telefonia","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1804.05,"lucro":384.05},{"id":"VDA0224","data":"2025-12-04","mes":12,"dia":4,"cliente":"C001","clienteNome":"Cliente 01","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":44.91,"lucro":28.91},{"id":"VDA0225","data":"2025-09-03","mes":9,"dia":3,"cliente":"C016","clienteNome":"Cliente 16","produto":"P013","produtoNome":"Mochila notebook","categoria":"Acessórios","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":189,"lucro":94},{"id":"VDA0226","data":"2025-08-16","mes":8,"dia":16,"cliente":"C020","clienteNome":"Cliente 20","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"Campinas","tipo":"Pessoa Física","qtd":3,"desconto":0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":749.7,"lucro":314.7},{"id":"VDA0227","data":"2025-02-03","mes":2,"dia":3,"cliente":"C019","clienteNome":"Cliente 19","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":161.91,"lucro":69.91},{"id":"VDA0228","data":"2025-12-31","mes":12,"dia":31,"cliente":"C017","clienteNome":"Cliente 17","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":151.05,"lucro":67.05},{"id":"VDA0229","data":"2025-08-21","mes":8,"dia":21,"cliente":"C026","clienteNome":"Cliente 26","produto":"P017","produtoNome":"Cabo HDMI","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":2,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":99.8,"lucro":67.8},{"id":"VDA0230","data":"2025-02-28","mes":2,"dia":28,"cliente":"C014","clienteNome":"Cliente 14","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":2998,"lucro":758},{"id":"VDA0231","data":"2025-04-27","mes":4,"dia":27,"cliente":"C013","clienteNome":"Cliente 13","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":134.83,"lucro":69.83},{"id":"VDA0232","data":"2025-02-18","mes":2,"dia":18,"cliente":"C009","clienteNome":"Cliente 09","produto":"P011","produtoNome":"Hub USB-C","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":143.1,"lucro":59.1},{"id":"VDA0233","data":"2025-03-20","mes":3,"dia":20,"cliente":"C003","clienteNome":"Cliente 03","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V04","vendedorNome":"Diego Alves","total":99,"lucro":57},{"id":"VDA0234","data":"2025-02-19","mes":2,"dia":19,"cliente":"C002","clienteNome":"Cliente 02","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":3,"desconto":5.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":3702.15,"lucro":792.15},{"id":"VDA0235","data":"2025-10-15","mes":10,"dia":15,"cliente":"C014","clienteNome":"Cliente 14","produto":"P018","produtoNome":"Tablet 10 pol.","categoria":"Telefonia","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":1499,"lucro":379},{"id":"VDA0236","data":"2025-12-07","mes":12,"dia":7,"cliente":"C002","clienteNome":"Cliente 02","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":3,"desconto":10.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":375.3,"lucro":180.3},{"id":"VDA0237","data":"2025-11-04","mes":11,"dia":4,"cliente":"C017","clienteNome":"Cliente 17","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":559.55,"lucro":149.55},{"id":"VDA0238","data":"2025-03-21","mes":3,"dia":21,"cliente":"C012","clienteNome":"Cliente 12","produto":"P016","produtoNome":"Carregador USB-C","categoria":"Telefonia","regiao":"São Paulo","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":99,"lucro":57},{"id":"VDA0239","data":"2025-07-08","mes":7,"dia":8,"cliente":"C008","clienteNome":"Cliente 08","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":2,"desconto":5.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":1708.1,"lucro":408.1},{"id":"VDA0240","data":"2025-10-15","mes":10,"dia":15,"cliente":"C018","clienteNome":"Cliente 18","produto":"P020","produtoNome":"Microfone condensador","categoria":"Áudio","regiao":"Sorocaba","tipo":"Pessoa Jurídica","qtd":2,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":898.2,"lucro":278.2},{"id":"VDA0241","data":"2025-11-08","mes":11,"dia":8,"cliente":"C023","clienteNome":"Cliente 23","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":499,"lucro":169},{"id":"VDA0242","data":"2025-06-23","mes":6,"dia":23,"cliente":"C019","clienteNome":"Cliente 19","produto":"P012","produtoNome":"Impressora tanque","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":1299,"lucro":329},{"id":"VDA0243","data":"2025-07-25","mes":7,"dia":25,"cliente":"C001","clienteNome":"Cliente 01","produto":"P003","produtoNome":"Teclado mecânico","categoria":"Acessórios","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":224.91,"lucro":79.91},{"id":"VDA0244","data":"2025-09-29","mes":9,"dia":29,"cliente":"C011","clienteNome":"Cliente 11","produto":"P007","produtoNome":"Cadeira ergonômica","categoria":"Móveis","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":3.0,"vendedor":"V02","vendedorNome":"Bruno Lima","total":1154.3,"lucro":364.3},{"id":"VDA0245","data":"2025-07-09","mes":7,"dia":9,"cliente":"C020","clienteNome":"Cliente 20","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":2,"desconto":5.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":1119.1,"lucro":299.1},{"id":"VDA0246","data":"2025-01-27","mes":1,"dia":27,"cliente":"C002","clienteNome":"Cliente 02","produto":"P005","produtoNome":"Headset USB","categoria":"Acessórios","regiao":"ABC Paulista","tipo":"Pessoa Jurídica","qtd":1,"desconto":5.0,"vendedor":"V06","vendedorNome":"Felipe Costa","total":170.91,"lucro":78.91},{"id":"VDA0247","data":"2025-02-11","mes":2,"dia":11,"cliente":"C016","clienteNome":"Cliente 16","produto":"P009","produtoNome":"SSD 1TB","categoria":"Informática","regiao":"Santos","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V05","vendedorNome":"Eva Rocha","total":484.03,"lucro":154.03},{"id":"VDA0248","data":"2025-08-15","mes":8,"dia":15,"cliente":"C004","clienteNome":"Cliente 04","produto":"P014","produtoNome":"Suporte articulado","categoria":"Acessórios","regiao":"Sorocaba","tipo":"Pessoa Física","qtd":1,"desconto":5.0,"vendedor":"V03","vendedorNome":"Carla Mendes","total":132.05,"lucro":67.05},{"id":"VDA0249","data":"2025-08-09","mes":8,"dia":9,"cliente":"C019","clienteNome":"Cliente 19","produto":"P004","produtoNome":"Monitor 24 pol.","categoria":"Informática","regiao":"São Paulo","tipo":"Pessoa Física","qtd":1,"desconto":10.0,"vendedor":"V04","vendedorNome":"Diego Alves","total":809.1,"lucro":159.1},{"id":"VDA0250","data":"2025-09-27","mes":9,"dia":27,"cliente":"C020","clienteNome":"Cliente 20","produto":"P010","produtoNome":"HD externo 2TB","categoria":"Informática","regiao":"Campinas","tipo":"Pessoa Física","qtd":1,"desconto":3.0,"vendedor":"V01","vendedorNome":"Ana Souza","total":571.33,"lucro":161.33}];
+  const ESTOQUE = [{"id":"P001","nome":"Notebook Pro 14","categoria":"Informática","atual":18,"minimo":11,"status":"OK","cobertura":164},{"id":"P002","nome":"Mouse sem fio","categoria":"Acessórios","atual":65,"minimo":42,"status":"OK","cobertura":155},{"id":"P003","nome":"Teclado mecânico","categoria":"Acessórios","atual":28,"minimo":18,"status":"OK","cobertura":156},{"id":"P004","nome":"Monitor 24 pol.","categoria":"Informática","atual":16,"minimo":10,"status":"OK","cobertura":160},{"id":"P005","nome":"Headset USB","categoria":"Acessórios","atual":34,"minimo":22,"status":"OK","cobertura":155},{"id":"P006","nome":"Webcam HD","categoria":"Acessórios","atual":22,"minimo":14,"status":"OK","cobertura":157},{"id":"P007","nome":"Cadeira ergonômica","categoria":"Móveis","atual":9,"minimo":10,"status":"REPOR","cobertura":90},{"id":"P008","nome":"Mesa de escritório","categoria":"Móveis","atual":12,"minimo":10,"status":"OK","cobertura":120},{"id":"P009","nome":"SSD 1TB","categoria":"Informática","atual":20,"minimo":13,"status":"OK","cobertura":154},{"id":"P010","nome":"HD externo 2TB","categoria":"Informática","atual":14,"minimo":10,"status":"OK","cobertura":140},{"id":"P011","nome":"Hub USB-C","categoria":"Acessórios","atual":31,"minimo":20,"status":"OK","cobertura":155},{"id":"P012","nome":"Impressora tanque","categoria":"Informática","atual":7,"minimo":10,"status":"REPOR","cobertura":70},{"id":"P013","nome":"Mochila notebook","categoria":"Acessórios","atual":25,"minimo":16,"status":"OK","cobertura":156},{"id":"P014","nome":"Suporte articulado","categoria":"Acessórios","atual":38,"minimo":24,"status":"OK","cobertura":158},{"id":"P015","nome":"Smartphone intermediário","categoria":"Telefonia","atual":11,"minimo":10,"status":"OK","cobertura":110},{"id":"P016","nome":"Carregador USB-C","categoria":"Telefonia","atual":55,"minimo":35,"status":"OK","cobertura":157},{"id":"P017","nome":"Cabo HDMI","categoria":"Acessórios","atual":80,"minimo":52,"status":"OK","cobertura":154},{"id":"P018","nome":"Tablet 10 pol.","categoria":"Telefonia","atual":8,"minimo":10,"status":"REPOR","cobertura":80},{"id":"P019","nome":"Roteador Wi-Fi","categoria":"Informática","atual":17,"minimo":11,"status":"OK","cobertura":155},{"id":"P020","nome":"Microfone condensador","categoria":"Áudio","atual":13,"minimo":10,"status":"OK","cobertura":130}];
+  const VENDEDORES = [{"id":"V01","nome":"Ana Souza","meta":18000},{"id":"V02","nome":"Bruno Lima","meta":20000},{"id":"V03","nome":"Carla Mendes","meta":22000},{"id":"V04","nome":"Diego Alves","meta":20000},{"id":"V05","nome":"Eva Rocha","meta":20000},{"id":"V06","nome":"Felipe Costa","meta":22000}];
+  const META_EQUIPE = 122000;
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  /* =========================================================
+     Constantes e formatadores
+     ========================================================= */
+
+  const MESES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+  const MESES_LONGOS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+  const CORES_REGIAO = { "São Paulo": "#a48be6", "ABC Paulista": "#86cfb4", Sorocaba: "#f3ae8f", Campinas: "#93bfe3", Santos: "#efd08b" };
+  const CORES_CATEGORIA = { "Informática": "#a48be6", "Telefonia": "#93bfe3", "Móveis": "#f3ae8f", "Acessórios": "#86cfb4", "Áudio": "#efd08b" };
+  const AVATARES = ["#ede7fb", "#e1f3eb", "#fce9df", "#e5f0fa", "#faf0d6", "#fbe6ec"];
+  const TEXTOS = ["#7a61c7", "#3e9c7c", "#c06f4c", "#4b84b3", "#a97f26", "#bf5c78"];
+  const POR_PAGINA = 8;
+
+  const REGIOES = Array.from(new Set(VENDAS.map(function (v) { return v.regiao; }))).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+  const CATEGORIAS = Array.from(new Set(VENDAS.map(function (v) { return v.categoria; }))).sort(function (a, b) { return a.localeCompare(b, "pt-BR"); });
+  const NOMES_VENDEDORES = VENDEDORES.map(function (v) { return v.nome; });
+
+  const brlFmt = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const numFmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+
+  function brl(v) { return brlFmt.format(v || 0); }
+  function num(v) { return numFmt.format(v || 0); }
+  function pct(v, digits) {
+    var d = digits === undefined ? 1 : digits;
+    return (v || 0).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
+  }
+  function brlCompact(v) {
+    var abs = Math.abs(v || 0);
+    if (abs >= 1000000) return "R$ " + ((v / 1000000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })) + " mi";
+    if (abs >= 1000) return "R$ " + ((v / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })) + " mil";
+    return brl(v).replace(",00", "");
+  }
+  function dataCurta(iso) {
+    var p = iso.split("-");
+    return p[2] + "/" + p[1] + "/" + p[0].slice(2);
+  }
+  function iniciais(nome) {
+    var partes = nome.trim().split(/\s+/);
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setText(sel, value) { var el = $(sel); if (el) el.textContent = value; }
+  function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
+
+  const ICON_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const ICON_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/></svg>';
+
+  /* =========================================================
+     Estado
+     ========================================================= */
+
+  const state = {
+    regioes: new Set(),
+    categorias: new Set(),
+    vendedores: new Set(),
+    focoCategorias: false,
+    focoVendedores: false,
+    mesDe: 1,
+    mesAte: 12,
+    metrica: "total",
+    busca: "",
+    ordemCampo: "data",
+    ordemDir: "desc",
+    pagina: 1,
+    somenteAlertas: false
+  };
+
+  /* =========================================================
+     Agregações
+     ========================================================= */
+
+  function filtrar(overrides) {
+    var f = Object.assign({}, state, overrides || {});
+    return VENDAS.filter(function (v) {
+      return (!f.regioes || f.regioes.size === 0 || f.regioes.has(v.regiao)) &&
+        (!f.focoCategorias || f.categorias.has(v.categoria)) &&
+        (!f.focoVendedores || f.vendedores.has(v.vendedorNome)) &&
+        v.mes >= f.mesDe && v.mes <= f.mesAte;
+    });
+  }
+
+  function mesesNoPeriodo() { return state.mesAte - state.mesDe + 1; }
+
+  function filtrosAtivos() {
+    return state.regioes.size + (state.focoCategorias ? 1 : 0) + (state.focoVendedores ? 1 : 0) +
+      ((state.mesDe !== 1 || state.mesAte !== 12) ? 1 : 0);
+  }
+
+  function kpis(lista) {
+    var fat = 0, lucro = 0, itens = 0, desconto = 0, maior = 0;
+    var clientes = new Set();
+    lista.forEach(function (v) {
+      fat += v.total; lucro += v.lucro; itens += v.qtd; desconto += v.desconto;
+      if (v.total > maior) maior = v.total;
+      clientes.add(v.cliente);
+    });
+    return {
+      faturamento: fat,
+      lucro: lucro,
+      vendas: lista.length,
+      ticket: lista.length ? fat / lista.length : 0,
+      margem: fat ? (lucro / fat) * 100 : 0,
+      itens: itens,
+      descontoMedio: lista.length ? desconto / lista.length : 0,
+      maiorVenda: maior,
+      clientes: clientes.size
+    };
+  }
+
+  function serieMensal(lista, campo) {
+    var out = [];
+    for (var m = 1; m <= 12; m++) {
+      var doMes = lista.filter(function (v) { return v.mes === m; });
+      out.push({
+        mes: m,
+        valor: doMes.reduce(function (a, v) { return a + v[campo]; }, 0),
+        vendas: doMes.length
+      });
+    }
+    return out;
+  }
+
+  function agregar(lista, chave, valor) {
+    var mapa = new Map();
+    lista.forEach(function (v) {
+      var k = chave(v);
+      var item = mapa.get(k) || { valor: 0, extra: 0 };
+      item.valor += valor(v);
+      item.extra += 1;
+      mapa.set(k, item);
+    });
+    var total = 0;
+    mapa.forEach(function (item) { total += item.valor; });
+    return Array.from(mapa.entries()).map(function (par) {
+      return { nome: par[0], valor: par[1].valor, extra: par[1].extra, participacao: total ? (par[1].valor / total) * 100 : 0 };
+    }).sort(function (a, b) { return b.valor - a.valor; });
+  }
+
+  function porRegiao(lista) { return agregar(lista, function (v) { return v.regiao; }, function (v) { return v.total; }); }
+  function porCategoria(lista) { return agregar(lista, function (v) { return v.categoria; }, function (v) { return v.total; }); }
+  function porVendedor(lista) { return agregar(lista, function (v) { return v.vendedorNome; }, function (v) { return v.total; }); }
+
+  function topProdutos(lista, limite) {
+    var mapa = new Map();
+    lista.forEach(function (v) {
+      var item = mapa.get(v.produto) || { nome: v.produtoNome, categoria: v.categoria, qtd: 0, receita: 0 };
+      item.qtd += v.qtd;
+      item.receita += v.total;
+      mapa.set(v.produto, item);
+    });
+    return Array.from(mapa.values()).sort(function (a, b) { return b.qtd - a.qtd; }).slice(0, limite);
+  }
+
+  /* =========================================================
+     Cabeçalho, filtros e sincronização
+     ========================================================= */
+
+  function buildFilters() {
+    var chips = ['<button type="button" class="chip" data-regiao="">Todas as regiões</button>'];
+    REGIOES.forEach(function (r) {
+      chips.push('<button type="button" class="chip" data-regiao="' + esc(r) + '" aria-pressed="false"><span class="chip-dot" style="background:' + CORES_REGIAO[r] + '"></span>' + esc(r) + "</button>");
+    });
+    $("#regiao-chips").innerHTML = chips.join("");
+
+    $("#cat-popover").innerHTML = CATEGORIAS.map(function (c) {
+      return '<label class="option-row"><input type="checkbox" data-cat value="' + esc(c) + '"><span class="option-dot" style="background:' + CORES_CATEGORIA[c] + '"></span><span>' + esc(c) + "</span></label>";
+    }).join("") + '<button type="button" class="option-clear" data-clear="categorias">Limpar seleção</button>';
+
+    $("#vend-popover").innerHTML = NOMES_VENDEDORES.map(function (v) {
+      return '<label class="option-row"><input type="checkbox" data-vend value="' + esc(v) + '"><span>' + esc(v) + "</span></label>";
+    }).join("") + '<button type="button" class="option-clear" data-clear="vendedores">Limpar seleção</button>';
+
+    var opts = MESES.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + "</option>"; }).join("");
+    $("#mes-de").innerHTML = opts;
+    $("#mes-ate").innerHTML = opts;
+  }
+
+  function syncFilters() {
+    $$("#regiao-chips [data-regiao]").forEach(function (btn) {
+      var r = btn.getAttribute("data-regiao");
+      var active = r ? state.regioes.has(r) : state.regioes.size === 0;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    $$("#cat-popover input[data-cat]").forEach(function (cb) { cb.checked = !state.focoCategorias || state.categorias.has(cb.value); });
+    $$("#vend-popover input[data-vend]").forEach(function (cb) { cb.checked = !state.focoVendedores || state.vendedores.has(cb.value); });
+
+    var catCount = $("#cat-count");
+    catCount.hidden = !state.focoCategorias;
+    catCount.textContent = String(state.categorias.size);
+    var vendCount = $("#vend-count");
+    vendCount.hidden = !state.focoVendedores;
+    vendCount.textContent = String(state.vendedores.size);
+
+    $("#mes-de").value = String(state.mesDe);
+    $("#mes-ate").value = String(state.mesAte);
+
+    var completo = state.mesDe === 1 && state.mesAte === 12;
+    $("#periodo-label").textContent = completo ? "Período" : MESES[state.mesDe - 1] + " – " + MESES[state.mesAte - 1];
+
+    var ativos = filtrosAtivos();
+    var badge = $("#filtros-ativos");
+    badge.hidden = ativos === 0;
+    badge.textContent = ativos + (ativos === 1 ? " ativo" : " ativos");
+    $("#limpar").hidden = ativos === 0;
+
+    $("#hero-mode").innerHTML = '<span class="dot dot-mint pulse"></span>' + (ativos > 0 ? "Recorte personalizado" : "Base completa");
+    $("#periodo").textContent = completo ? "2025" : MESES[state.mesDe - 1] + " – " + MESES[state.mesAte - 1] + " · 2025";
+  }
+
+  function limparFiltros() {
+    state.regioes.clear();
+    state.categorias.clear();
+    state.vendedores.clear();
+    state.focoCategorias = false;
+    state.focoVendedores = false;
+    state.mesDe = 1;
+    state.mesAte = 12;
+    state.pagina = 1;
+    renderAll();
+  }
+
+  function focarCategoria(cat) {
+    if (state.focoCategorias && state.categorias.size === 1 && state.categorias.has(cat)) {
+      state.focoCategorias = false;
+      state.categorias.clear();
+    } else {
+      state.focoCategorias = true;
+      state.categorias = new Set([cat]);
+    }
+    state.pagina = 1;
+    renderAll();
+  }
+
+  function definirCategoria(cat, marcada) {
+    if (!state.focoCategorias) {
+      state.focoCategorias = true;
+      state.categorias = new Set(CATEGORIAS);
+    }
+    if (marcada) state.categorias.add(cat); else state.categorias.delete(cat);
+    if (state.categorias.size === CATEGORIAS.length) {
+      state.focoCategorias = false;
+      state.categorias.clear();
+    }
+    state.pagina = 1;
+    renderAll();
+  }
+
+  function focarVendedor(nome) {
+    if (state.focoVendedores && state.vendedores.size === 1 && state.vendedores.has(nome)) {
+      state.focoVendedores = false;
+      state.vendedores.clear();
+    } else {
+      state.focoVendedores = true;
+      state.vendedores = new Set([nome]);
+    }
+    state.pagina = 1;
+    renderAll();
+  }
+
+  function definirVendedor(nome, marcada) {
+    if (!state.focoVendedores) {
+      state.focoVendedores = true;
+      state.vendedores = new Set(NOMES_VENDEDORES);
+    }
+    if (marcada) state.vendedores.add(nome); else state.vendedores.delete(nome);
+    if (state.vendedores.size === NOMES_VENDEDORES.length) {
+      state.focoVendedores = false;
+      state.vendedores.clear();
+    }
+    state.pagina = 1;
+    renderAll();
+  }
+
+  /* =========================================================
+     Hero e KPIs
+     ========================================================= */
+
+  function renderHero(lista, k) {
+    var s = serieMensal(lista, "total");
+    var melhor = s.reduce(function (a, b) { return b.valor > a.valor ? b : a; }, s[0]);
+    var reg = porRegiao(lista)[0];
+    var vend = porVendedor(lista)[0];
+
+    setText("#hero-mes", melhor && melhor.valor > 0 ? MESES_LONGOS[melhor.mes - 1] : "—");
+    setText("#hero-mes-sub", melhor && melhor.valor > 0 ? brlCompact(melhor.valor) + " faturados" : "sem vendas no recorte");
+    setText("#hero-regiao", reg ? reg.nome : "—");
+    setText("#hero-regiao-sub", reg ? pct(reg.participacao) + " do faturamento" : "ajuste os filtros");
+    setText("#hero-vendedor", vend ? vend.nome : "—");
+    setText("#hero-vendedor-sub", vend ? brlCompact(vend.valor) + " no período" : "sem vendas no recorte");
+
+    setText("#hero-vendas", num(k.vendas));
+    setText("#hero-ticket", brl(k.ticket));
+    setText("#hero-margem", pct(k.margem));
+    setText("#filtro-vendas", num(k.vendas));
+    setText("#filtro-valor", brlCompact(k.faturamento));
+    setText("#footer-recorte", num(k.vendas));
+  }
+
+  const previousValues = new Map();
+
+  function animateValue(el, key, value, format) {
+    if (!el) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var from = previousValues.has(key) ? previousValues.get(key) : 0;
+    previousValues.set(key, value);
+    if (reduce) { el.textContent = format(value); return; }
+    var token = (el._token || 0) + 1;
+    el._token = token;
+    var start = performance.now();
+    var dur = 800;
+    function step(now) {
+      if (el._token !== token) return;
+      var t = Math.max(0, Math.min(1, (now - start) / dur));
+      var e = 1 - Math.pow(1 - t, 3);
+      el.textContent = format(from + (value - from) * e);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function sparkPath(values) {
+    var max = Math.max.apply(null, values.concat([1]));
+    var min = Math.min.apply(null, values);
+    var range = max - min || 1;
+    return values.map(function (v, i) {
+      var x = (i / (values.length - 1)) * 100;
+      var y = 26 - ((v - min) / range) * 20;
+      return (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+  }
+
+  function setSpark(sel, values) {
+    var path = $(sel + " path");
+    if (path && values.length > 1) path.setAttribute("d", sparkPath(values));
+  }
+
+  function renderKpis(lista, k) {
+    var s = serieMensal(lista, "total");
+    var melhor = s.reduce(function (a, b) { return b.valor > a.valor ? b : a; }, s[0]);
+
+    animateValue($("#kpi-fat"), "fat", k.faturamento, function (v) { return brl(v); });
+    animateValue($("#kpi-vendas"), "vendas", k.vendas, function (v) { return num(Math.round(v)); });
+    animateValue($("#kpi-ticket"), "ticket", k.ticket, function (v) { return brl(v); });
+    animateValue($("#kpi-margem"), "margem", k.margem, function (v) { return pct(v); });
+
+    setText("#kpi-fat-nota", melhor && melhor.valor > 0 ? "Melhor mês: " + MESES[melhor.mes - 1] + " · " + brlCompact(melhor.valor) : "Sem vendas no recorte");
+    setText("#kpi-vendas-nota", num(k.itens) + " itens · " + num(k.clientes) + " clientes");
+    setText("#kpi-ticket-nota", "Maior venda: " + brlCompact(k.maiorVenda));
+    setText("#kpi-margem-nota", "Lucro estimado: " + brlCompact(k.lucro));
+
+    setSpark("#spark-fat", s.map(function (p) { return p.valor; }));
+    setSpark("#spark-margem", serieMensal(lista, "lucro").map(function (p) { return p.valor; }));
+  }
+
+  /* =========================================================
+     Gráfico de evolução
+     ========================================================= */
+
+  const W = 860, H = 330, L = 66, R = 18, T = 18, B = 38;
+  const INNER_W = W - L - R;
+  const INNER_H = H - T - B;
+  const BASE = T + INNER_H;
+  var chartState = null;
+
+  function caminhoSuave(pontos) {
+    if (!pontos.length) return "";
+    if (pontos.length === 1) return "M " + pontos[0].x + "," + pontos[0].y;
+    var d = "M " + pontos[0].x + "," + pontos[0].y;
+    for (var i = 0; i < pontos.length - 1; i++) {
+      var p0 = pontos[i - 1] || pontos[i];
+      var p1 = pontos[i];
+      var p2 = pontos[i + 1];
+      var p3 = pontos[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6;
+      var c1y = p1.y + (p2.y - p0.y) / 6;
+      var c2x = p2.x - (p3.x - p1.x) / 6;
+      var c2y = p2.y - (p3.y - p1.y) / 6;
+      d += " C " + c1x.toFixed(2) + "," + c1y.toFixed(2) + " " + c2x.toFixed(2) + "," + c2y.toFixed(2) + " " + p2.x.toFixed(2) + "," + p2.y.toFixed(2);
+    }
+    return d;
+  }
+
+  function renderChart() {
+    var lista = filtrar({ mesDe: 1, mesAte: 12 });
+    var s = serieMensal(lista, state.metrica);
+    var topo = Math.max.apply(null, s.map(function (p) { return p.valor; }).concat([1])) * 1.12;
+    var x = function (i) { return L + (i / 11) * INNER_W; };
+    var y = function (v) { return T + INNER_H - (v / topo) * INNER_H; };
+    var pontos = s.map(function (p, i) { return { x: x(i), y: y(p.valor) }; });
+    var inicio = state.mesDe - 1;
+    var fim = state.mesAte - 1;
+    var pontosPeriodo = pontos.slice(inicio, fim + 1);
+    var media = pontosPeriodo.reduce(function (a, p) { return a + p.y; }, 0) / Math.max(pontosPeriodo.length, 1);
+    var valoresPeriodo = s.slice(inicio, fim + 1).map(function (p) { return p.valor; });
+    var totalRecorte = valoresPeriodo.reduce(function (a, b) { return a + b; }, 0);
+    var melhor = s.reduce(function (a, b) { return b.valor > a.valor ? b : a; }, s[0]);
+
+    var area = "";
+    if (pontosPeriodo.length > 1) {
+      area = caminhoSuave(pontosPeriodo) + " L " + pontosPeriodo[pontosPeriodo.length - 1].x + "," + BASE + " L " + pontosPeriodo[0].x + "," + BASE + " Z";
+    }
+
+    var html = "";
+    html += '<rect x="' + x(inicio) + '" y="' + T + '" width="' + Math.max(6, x(fim) - x(inicio)) + '" height="' + INNER_H + '" rx="14" fill="#a48be6" opacity=".06"/>';
+
+    [0, topo / 3, (topo * 2) / 3, topo].forEach(function (tick, i) {
+      html += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(tick) + '" y2="' + y(tick) + '" stroke="#e9e3f4" stroke-width="1" stroke-dasharray="' + (i === 0 ? "0" : "3 5") + '"/>';
+      html += '<text x="' + (L - 10) + '" y="' + (y(tick) + 3.5) + '" text-anchor="end" font-size="10" fill="#a49cb5">' + brlCompact(tick) + "</text>";
+    });
+
+    var mediaValor = valoresPeriodo.length ? valoresPeriodo.reduce(function (a, b) { return a + b; }, 0) / valoresPeriodo.length : 0;
+    var yMedia = y(mediaValor);
+    if (mediaValor > 0) {
+      html += '<line x1="' + x(inicio) + '" x2="' + x(fim) + '" y1="' + yMedia + '" y2="' + yMedia + '" stroke="#c9bfe6" stroke-width="1.4" stroke-dasharray="5 5"/>';
+      html += '<text x="' + x(fim) + '" y="' + (yMedia - 7) + '" text-anchor="end" font-size="9.5" fill="#a49cb5">média ' + brlCompact(mediaValor) + "</text>";
+    }
+
+    if (area) {
+      html += '<path class="area-fade" d="' + area + '" fill="url(#areaGrad)" style="opacity:0;transition:opacity .8s ease"/>';
+    }
+
+    html += '<path d="' + caminhoSuave(pontos) + '" fill="none" stroke="#d9d0ef" stroke-width="1.6"/>';
+    html += '<path id="strong-line" d="' + caminhoSuave(pontosPeriodo) + '" fill="none" stroke="#8e79d8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    s.forEach(function (p, i) {
+      var dentro = i >= inicio && i <= fim;
+      var ehMelhor = melhor && p.mes === melhor.mes && p.valor > 0;
+      if (ehMelhor && dentro) {
+        html += '<circle cx="' + x(i) + '" cy="' + y(p.valor) + '" r="8" fill="none" stroke="#a48be6" stroke-width="1.4" opacity=".45"/>';
+      }
+      html += '<circle cx="' + x(i) + '" cy="' + y(p.valor) + '" r="' + (dentro ? "3.6" : "2.6") + '" fill="#fff" stroke="' + (dentro ? "#8e79d8" : "#cfc6e2") + '" stroke-width="1.8" opacity="' + (dentro ? "1" : ".55") + '"/>';
+      html += '<text x="' + x(i) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10.5" font-weight="' + (dentro ? "600" : "400") + '" fill="' + (dentro ? "#6b6382" : "#b6aec6") + '">' + MESES[i] + "</text>";
+    });
+
+    html += '<line id="hover-line" x1="0" x2="0" y1="' + T + '" y2="' + BASE + '" stroke="#a48be6" stroke-width="1" stroke-dasharray="3 4" opacity="0"/>';
+    html += '<circle id="hover-dot" cx="0" cy="0" r="5" fill="#8e79d8" stroke="#fff" stroke-width="2" opacity="0"/>';
+
+    $("#chart-body").innerHTML = html;
+
+    chartState = { serie: s, x: x, y: y, inicio: inicio, fim: fim, total: totalRecorte };
+
+    var areaEl = $(".area-fade");
+    if (areaEl) requestAnimationFrame(function () { areaEl.style.opacity = "1"; });
+
+    var strong = $("#strong-line");
+    if (strong && typeof strong.getTotalLength === "function") {
+      try {
+        var len = strong.getTotalLength();
+        if (len > 0) {
+          strong.style.strokeDasharray = String(len);
+          strong.style.strokeDashoffset = String(len);
+          requestAnimationFrame(function () {
+            strong.style.transition = "stroke-dashoffset 1.1s ease-out";
+            strong.style.strokeDashoffset = "0";
+          });
+        }
+      } catch (err) { /* ambiente sem medição de SVG */ }
+    }
+
+    var badge = $("#melhor-mes-badge");
+    if (melhor && melhor.valor > 0) {
+      badge.hidden = false;
+      badge.textContent = "Melhor: " + MESES[melhor.mes - 1];
+    } else {
+      badge.hidden = true;
+    }
+    $("#legenda-metrica").textContent = state.metrica === "total" ? "Faturamento" : "Lucro";
+    $("#revenue").setAttribute("aria-label", "Evolução mensal de " + (state.metrica === "total" ? "faturamento" : "lucro") + " em 2025");
+    hideChartHover();
+  }
+
+  function chartIndexFromEvent(event) {
+    if (!chartState) return 0;
+    var svg = $("#revenue");
+    var rect = svg.getBoundingClientRect();
+    if (!rect.width) return 0;
+    var px = (event.clientX - rect.left) * (W / rect.width);
+    return clamp(Math.round(((px - L) / INNER_W) * 11), 0, 11);
+  }
+
+  function showChartHover(index) {
+    if (!chartState) return;
+    var p = chartState.serie[index];
+    var x = chartState.x(index);
+    var y = chartState.y(p.valor);
+    var line = $("#hover-line");
+    var dot = $("#hover-dot");
+    if (line) {
+      line.setAttribute("x1", String(x));
+      line.setAttribute("x2", String(x));
+      line.setAttribute("opacity", ".6");
+    }
+    if (dot) {
+      dot.setAttribute("cx", String(x));
+      dot.setAttribute("cy", String(y));
+      dot.setAttribute("opacity", "1");
+    }
+    var tooltip = $("#chart-tooltip");
+    if (tooltip) {
+      var share = chartState.total ? (p.valor / chartState.total) * 100 : 0;
+      tooltip.innerHTML = '<span class="tt-label">' + MESES_LONGOS[index] + "</span>" +
+        '<span class="tt-value">' + brl(p.valor) + "</span>" +
+        '<span class="tt-sub">' + num(p.vendas) + " vendas · " + pct(share) + " do período</span>";
+      tooltip.hidden = false;
+      tooltip.style.left = clamp((x / W) * 100, 16, 84) + "%";
+      tooltip.style.top = clamp((y / H) * 100, 26, 74) + "%";
+    }
+  }
+
+  function hideChartHover() {
+    var line = $("#hover-line");
+    var dot = $("#hover-dot");
+    if (line) line.setAttribute("opacity", "0");
+    if (dot) dot.setAttribute("opacity", "0");
+    var tooltip = $("#chart-tooltip");
+    if (tooltip) tooltip.hidden = true;
+  }
+
+  /* =========================================================
+     Rosca de categorias
+     ========================================================= */
+
+  var donutState = { lista: [], total: 0, C: 0, hover: null };
+
+  function renderDonut() {
+    var dados = porCategoria(filtrar({ focoCategorias: false }));
+    var lista = CATEGORIAS.map(function (nome) {
+      var d = dados.find(function (x) { return x.nome === nome; });
+      return d || { nome: nome, valor: 0, participacao: 0, extra: 0 };
+    }).sort(function (a, b) { return b.valor - a.valor; });
+
+    var total = lista.reduce(function (a, b) { return a + b.valor; }, 0);
+    var C = 2 * Math.PI * 86;
+    var acc = 0;
+    var segs = lista.map(function (item) {
+      var frac = total ? item.valor / total : 0;
+      var len = frac * C;
+      var off = acc;
+      acc += len;
+      return { nome: item.nome, valor: item.valor, participacao: item.participacao, extra: item.extra, len: len, off: off };
+    });
+
+    $("#donut-segments").innerHTML = segs.map(function (s) {
+      return '<circle class="donut-seg" data-cat="' + esc(s.nome) + '" cx="110" cy="110" r="86" fill="none" stroke="' + (CORES_CATEGORIA[s.nome] || "#cfc6e2") + '" stroke-width="26" stroke-dasharray="0 ' + C.toFixed(2) + '" stroke-dashoffset="' + (-s.off).toFixed(2) + '" data-len="' + Math.max(s.len - 3, 0).toFixed(2) + '"/>';
+    }).join("");
+
+    requestAnimationFrame(function () {
+      $$("#donut-segments .donut-seg").forEach(function (el) {
+        el.style.strokeDasharray = el.getAttribute("data-len") + " " + C.toFixed(2);
+      });
+    });
+
+    $("#donut-legend").innerHTML = segs.map(function (s) {
+      return '<button type="button" class="option-row" data-cat="' + esc(s.nome) + '" aria-pressed="' + (state.focoCategorias && state.categorias.has(s.nome)) + '">' +
+        '<span class="option-dot" style="background:' + (CORES_CATEGORIA[s.nome] || "#cfc6e2") + '"></span>' +
+        '<span class="opt-name">' + esc(s.nome) + "</span>" +
+        '<span class="qty">' + num(s.extra) + "</span>" +
+        '<span class="pct">' + pct(s.participacao, 0) + "</span></button>";
+    }).join("");
+
+    donutState = { lista: segs, total: total, C: C, hover: null };
+    paintDonut();
+  }
+
+  function paintDonut() {
+    var hover = donutState.hover;
+    $$("#donut-segments .donut-seg").forEach(function (el) {
+      var cat = el.getAttribute("data-cat");
+      var ativo = cat === hover;
+      var dim = (state.focoCategorias && !state.categorias.has(cat)) || (!!hover && !ativo);
+      el.style.strokeWidth = ativo ? "31" : "26";
+      el.style.opacity = dim ? ".45" : "1";
+    });
+    $$("#donut-legend .option-row").forEach(function (el) {
+      el.classList.toggle("dim", state.focoCategorias && !state.categorias.has(el.getAttribute("data-cat")));
+    });
+
+    var dest = hover ? donutState.lista.find(function (x) { return x.nome === hover; }) : null;
+    setText("#donut-label", dest ? dest.nome : "Faturamento");
+    setText("#donut-value", dest ? pct(dest.participacao) : brlCompact(donutState.total));
+    setText("#donut-sub", dest ? brlCompact(dest.valor) : donutState.lista.length + " categorias");
+    setText("#donut-hint", state.focoCategorias ? state.categorias.size + " categoria(s) em foco · clique para alternar" : "Clique em uma fatia para filtrar");
+  }
+
+  /* =========================================================
+     Regiões
+     ========================================================= */
+
+  function renderRegions() {
+    var dados = porRegiao(filtrar({ regioes: new Set() }));
+    if (!dados.length) {
+      $("#region-list").innerHTML = '<div class="stock-empty">Nenhuma região com vendas no recorte atual.</div>';
+      return;
+    }
+    var max = Math.max.apply(null, dados.map(function (d) { return d.valor; }).concat([1]));
+    var filtro = state.regioes.size > 0;
+
+    $("#region-list").innerHTML = dados.map(function (d) {
+      var cor = CORES_REGIAO[d.nome] || "#cfc6e2";
+      var sel = state.regioes.has(d.nome);
+      return '<button type="button" class="region-row' + (filtro && !sel ? " dim" : "") + '" data-regiao="' + esc(d.nome) + '" aria-pressed="' + sel + '">' +
+        '<span class="region-head"><span class="region-name"><i class="chip-dot" style="background:' + cor + '"></i>' + esc(d.nome) + (sel ? '<span class="check">' + ICON_CHECK + "</span>" : "") + "</span>" +
+        '<span class="region-values"><span class="region-value">' + brlCompact(d.valor) + '</span><span class="region-pct">' + pct(d.participacao) + "</span></span></span>" +
+        '<span class="region-track"><span class="region-fill" data-w="' + ((d.valor / max) * 100).toFixed(2) + '" style="background:linear-gradient(90deg,' + cor + "," + cor + 'b8)"></span></span>' +
+        "</button>";
+    }).join("");
+
+    requestAnimationFrame(function () {
+      $$("#region-list .region-fill").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+
+    setText("#region-hint", filtro ? "Regiões fora do recorte aparecem esmaecidas" : "Clique em uma região para isolar o recorte");
+  }
+
+  /* =========================================================
+     Vendedores
+     ========================================================= */
+
+  function renderSellers() {
+    var dados = porVendedor(filtrar({ focoVendedores: false }));
+    var meses = mesesNoPeriodo();
+    var lista = VENDEDORES.map(function (v) {
+      var d = dados.find(function (x) { return x.nome === v.nome; }) || { valor: 0, participacao: 0, extra: 0 };
+      return { nome: v.nome, valor: d.valor, participacao: d.participacao, extra: d.extra, metaPeriodo: v.meta * meses };
+    }).sort(function (a, b) { return b.valor - a.valor; });
+
+    var filtro = state.focoVendedores;
+
+    $("#seller-list").innerHTML = lista.map(function (v, i) {
+      var progresso = v.metaPeriodo ? (v.valor / v.metaPeriodo) * 100 : 0;
+      var cor = progresso >= 100 ? "#86cfb4" : progresso >= 50 ? "#a48be6" : "#f3ae8f";
+      var sel = state.focoVendedores && state.vendedores.has(v.nome);
+      return '<button type="button" class="seller-row' + (filtro && !sel ? " dim" : "") + '" data-vendedor="' + esc(v.nome) + '" aria-pressed="' + sel + '">' +
+        '<span class="seller-rank' + (i === 0 ? " top" : "") + '">' + (i === 0 ? ICON_STAR : String(i + 1)) + "</span>" +
+        '<span class="avatar" style="background:' + AVATARES[i % AVATARES.length] + ";color:" + TEXTOS[i % TEXTOS.length] + '">' + iniciais(v.nome) + "</span>" +
+        '<span class="seller-main">' +
+        '<span class="seller-line"><span class="seller-name">' + esc(v.nome) + '</span><span class="seller-value">' + brlCompact(v.valor) + "</span></span>" +
+        '<span class="seller-track"><span class="seller-fill" data-w="' + Math.min(progresso, 100).toFixed(2) + '" style="background:' + cor + '"></span></span>' +
+        '<span class="seller-meta"><span>' + pct(v.participacao) + " do total · " + v.extra + " vendas</span><span>" + pct(progresso, 0) + " de " + brlCompact(v.metaPeriodo) + "</span></span>" +
+        "</span></button>";
+    }).join("");
+
+    requestAnimationFrame(function () {
+      $$("#seller-list .seller-fill").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+
+    setText("#seller-hint", "Progresso sobre a meta mensal ilustrativa (" + meses + (meses === 1 ? " mês" : " meses") + " no período). Clique para filtrar.");
+  }
+
+  /* =========================================================
+     Produtos
+     ========================================================= */
+
+  function renderProducts() {
+    var produtos = topProdutos(filtrar(), 6);
+    if (!produtos.length) {
+      $("#product-list").innerHTML = '<div class="stock-empty">Nenhum produto vendido com os filtros atuais.</div>';
+      return;
+    }
+    var max = Math.max.apply(null, produtos.map(function (p) { return p.qtd; }).concat([1]));
+
+    $("#product-list").innerHTML = produtos.map(function (p, i) {
+      return '<div class="product-row">' +
+        '<div class="product-line"><span class="product-name-wrap"><span class="product-rank">' + String(i + 1).padStart(2, "0") + "</span>" +
+        '<span class="product-name">' + esc(p.nome) + '</span><span class="product-cat">' + esc(p.categoria) + "</span></span>" +
+        '<span class="product-values"><span class="product-revenue">' + brlCompact(p.receita) + '</span><span class="product-qty">' + num(p.qtd) + " <small>un.</small></span></span></div>" +
+        '<div class="product-track"><div class="product-fill" data-w="' + ((p.qtd / max) * 100).toFixed(2) + '"></div></div>' +
+        "</div>";
+    }).join("");
+
+    requestAnimationFrame(function () {
+      $$("#product-list .product-fill").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+  }
+
+  /* =========================================================
+     Estoque
+     ========================================================= */
+
+  function renderStock() {
+    var doRecorte = ESTOQUE.filter(function (e) {
+      return !state.focoCategorias || state.categorias.has(e.categoria);
+    }).sort(function (a, b) {
+      if (a.status !== b.status) return a.status === "REPOR" ? -1 : 1;
+      return a.cobertura - b.cobertura;
+    });
+
+    var criticos = doRecorte.filter(function (e) { return e.status === "REPOR"; });
+    var lista = state.somenteAlertas ? criticos : doRecorte;
+
+    var badge = $("#stock-badge");
+    badge.textContent = criticos.length + " para repor";
+    badge.className = "badge " + (criticos.length ? "badge-rose" : "badge-mint");
+
+    $("#stock-list").innerHTML = lista.map(function (item) {
+      var repor = item.status === "REPOR";
+      var cor = repor ? "#e893a8" : "#86cfb4";
+      var preenchimento = Math.min((item.atual / (item.minimo * 2)) * 100, 100);
+      return '<div class="stock-row">' +
+        '<div class="stock-line"><span class="stock-name">' + esc(item.nome) + '<span class="stock-cat">' + esc(item.categoria) + "</span></span>" +
+        '<span class="stock-qty ' + (repor ? "repor" : "ok") + '">' + item.atual + " / mín. " + item.minimo + "</span></div>" +
+        '<div class="stock-track"><div class="stock-fill" data-w="' + preenchimento.toFixed(2) + '" style="background:' + cor + '"></div><span class="stock-marker"></span></div>' +
+        "</div>";
+    }).join("");
+
+    if (!lista.length) {
+      $("#stock-list").innerHTML = '<div class="stock-empty">Nenhum item no recorte selecionado.</div>';
+    }
+
+    requestAnimationFrame(function () {
+      $$("#stock-list .stock-fill").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+    });
+
+    var acima = doRecorte.length ? Math.round(((doRecorte.length - criticos.length) / doRecorte.length) * 100) : 0;
+    setText("#stock-hint", acima + "% do catálogo acima do mínimo · " + num(doRecorte.length) + " itens no recorte");
+  }
+
+  /* =========================================================
+     Tabela
+     ========================================================= */
+
+  function tabelaFiltrada() {
+    var base = filtrar();
+    var termo = state.busca.trim().toLowerCase();
+    if (!termo) return base;
+    return base.filter(function (v) {
+      return [v.id, v.clienteNome, v.produtoNome, v.vendedorNome, v.categoria, v.regiao].join(" ").toLowerCase().indexOf(termo) !== -1;
+    });
+  }
+
+  function renderTable() {
+    var lista = tabelaFiltrada();
+    var campo = state.ordemCampo;
+    var dir = state.ordemDir === "asc" ? 1 : -1;
+    var ordenada = lista.slice().sort(function (a, b) {
+      var va = a[campo], vb = b[campo];
+      var cmp = (typeof va === "number" && typeof vb === "number") ? va - vb : String(va).localeCompare(String(vb), "pt-BR");
+      return cmp * dir;
+    });
+
+    var totalPag = Math.max(1, Math.ceil(ordenada.length / POR_PAGINA));
+    if (state.pagina > totalPag) state.pagina = totalPag;
+    var pagina = Math.max(1, state.pagina);
+    var inicio = (pagina - 1) * POR_PAGINA;
+    var rows = ordenada.slice(inicio, inicio + POR_PAGINA);
+
+    $("#tabela-body").innerHTML = rows.map(function (v) {
+      var desconto = v.desconto > 0
+        ? '<span class="desc-badge">' + v.desconto.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%</span>"
+        : '<span style="color:#c9c2d6">—</span>';
+      return "<tr>" +
+        '<td class="cell-id">' + v.id + "</td>" +
+        '<td class="cell-nowrap">' + dataCurta(v.data) + "</td>" +
+        '<td class="cell-name cell-strong">' + esc(v.clienteNome) + "</td>" +
+        '<td class="cell-product">' + esc(v.produtoNome) + "</td>" +
+        '<td class="cell-num">' + v.qtd + "</td>" +
+        '<td class="cell-total">' + brl(v.total) + "</td>" +
+        '<td class="col-lg"><span class="cat-badge">' + esc(v.categoria) + "</span></td>" +
+        '<td class="col-md cell-num">' + desconto + "</td>" +
+        '<td class="col-xl">' + esc(v.vendedorNome) + "</td>" +
+        "</tr>";
+    }).join("");
+
+    $("#tabela-empty").hidden = rows.length > 0;
+
+    $("#tabela-info").textContent = ordenada.length
+      ? "Mostrando " + (inicio + 1) + "–" + Math.min(inicio + POR_PAGINA, ordenada.length) + " de " + num(ordenada.length)
+      : "Sem registros";
+
+    $("#pag-info").textContent = "Página " + pagina + " de " + totalPag;
+    $("#pag-prev").disabled = pagina === 1;
+    $("#pag-next").disabled = pagina === totalPag;
+
+    var count = $("#tabela-count");
+    count.textContent = num(ordenada.length) + (ordenada.length === 1 ? " venda" : " vendas");
+
+    $$("[data-sort]").forEach(function (btn) {
+      var active = btn.getAttribute("data-sort") === campo;
+      btn.classList.toggle("active", active);
+      var ind = btn.querySelector(".sort-ind");
+      if (ind) ind.textContent = active ? (state.ordemDir === "asc" ? "↑" : "↓") : "↕";
+    });
+  }
+
+  /* =========================================================
+     Insights
+     ========================================================= */
+
+  function insightCard(index, cor, titulo, texto, prefixo) {
+    return '<article class="insight-card ' + cor + '"><div class="insight-top"><span class="insight-num">' + (prefixo || String(index + 1)) + "</span>" +
+      '<div><h3 class="insight-title">' + esc(titulo) + '</h3><p class="insight-text">' + esc(texto) + "</p></div></div></article>";
+  }
+
+  function renderInsights(lista, k) {
+    var s = serieMensal(lista, "total");
+    var melhor = s.reduce(function (a, b) { return b.valor > a.valor ? b : a; }, s[0]);
+    var pior = s.filter(function (m) { return m.valor > 0; }).sort(function (a, b) { return a.valor - b.valor; })[0];
+    var reg = porRegiao(lista)[0];
+    var cat = porCategoria(lista)[0];
+    var vend = porVendedor(lista)[0];
+
+    var conclusoes = [
+      {
+        titulo: brlCompact(k.faturamento) + " em " + num(k.vendas) + " vendas",
+        texto: "Ticket médio de " + brl(k.ticket) + " e margem bruta estimada de " + pct(k.margem) + " (" + brlCompact(k.lucro) + " de lucro)."
+      },
+      {
+        titulo: reg ? reg.nome + " puxa o resultado" : "Sem dados no período",
+        texto: reg
+          ? "A região concentra " + pct(reg.participacao) + " do faturamento (" + brlCompact(reg.valor) + "). A categoria líder é " + (cat ? cat.nome : "—") + ", com " + pct(cat ? cat.participacao : 0) + "."
+          : "Ajuste os filtros para visualizar a distribuição por região."
+      },
+      {
+        titulo: melhor && melhor.valor > 0 ? MESES_LONGOS[melhor.mes - 1] + " foi o melhor mês" : "Sazonalidade indisponível",
+        texto: melhor && melhor.valor > 0
+          ? "Faturou " + brlCompact(melhor.valor) + " no mês; " + (pior ? "o menor volume foi em " + MESES_LONGOS[pior.mes - 1] + " (" + brlCompact(pior.valor) + ")" : "não há outros meses no recorte") + ". " + (vend ? vend.nome + " lidera as vendas com " + brlCompact(vend.valor) + "." : "")
+          : "Nenhuma venda encontrada com os filtros atuais."
+      }
+    ];
+
+    var criticos = ESTOQUE.filter(function (e) { return e.status === "REPOR"; }).filter(function (e) {
+      return !state.focoCategorias || state.categorias.has(e.categoria);
+    }).sort(function (a, b) { return a.cobertura - b.cobertura; });
+
+    var metaTotal = VENDEDORES.reduce(function (a, b) { return a + b.meta; }, 0) * mesesNoPeriodo();
+    var cobertura = metaTotal ? (k.faturamento / metaTotal) * 100 : 0;
+
+    var recomendacoes = [
+      {
+        titulo: criticos.length ? "Repor " + criticos.length + " itens críticos" : "Estoque sob controle",
+        texto: criticos.length
+          ? criticos.map(function (c) { return c.nome; }).join(", ") + " estão no ou abaixo do estoque mínimo. Priorize a reposição para não perder vendas."
+          : "Nenhum produto do recorte está abaixo do estoque mínimo. Mantenha o acompanhamento semanal."
+      },
+      {
+        titulo: "Recalibrar metas comerciais",
+        texto: "As metas ilustrativas somam " + brlCompact(metaTotal) + " no período e o realizado cobre " + pct(cobertura, 0) + ". Revisar os parâmetros ajuda a manter o time motivado sem perder a ambição."
+      }
+    ];
+
+    var coresC = ["lav", "mint", "sky"];
+    var coresR = ["peach", "butter"];
+
+    $("#conclusoes").innerHTML = conclusoes.map(function (c, i) { return insightCard(i, coresC[i % 3], c.titulo, c.texto); }).join("");
+    $("#recomendacoes").innerHTML = recomendacoes.map(function (r, i) { return insightCard(i, coresR[i % 2], r.titulo, r.texto, '<svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v2h6v-2a6 6 0 0 0-3-11z"/></svg>'); }).join("");
+
+    setText("#insights-count", num(lista.length) + " vendas analisadas");
+  }
+
+  /* =========================================================
+     Exportação
+     ========================================================= */
+
+  function baixarCsv(lista) {
+    var colunas = ["ID", "Data", "Cliente", "Produto", "Categoria", "Região", "Vendedor", "Quantidade", "Desconto (%)", "Total (R$)", "Lucro (R$)"];
+    var linhas = lista.map(function (v) {
+      return [v.id, v.data, v.clienteNome, v.produtoNome, v.categoria, v.regiao, v.vendedorNome, v.qtd,
+        v.desconto.toFixed(1).replace(".", ","), v.total.toFixed(2).replace(".", ","), v.lucro.toFixed(2).replace(".", ",")]
+        .map(function (campo) { return '"' + String(campo).replace(/"/g, '""') + '"'; }).join(";");
+    });
+    var conteudo = "\uFEFF" + [colunas.join(";")].concat(linhas).join("\r\n");
+    var blob = new Blob([conteudo], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "vendas-loja-modelo-" + state.mesDe + "-" + state.mesAte + ".csv";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    toast("CSV gerado com " + num(lista.length) + " vendas.");
+  }
+
+  var toastTimer = null;
+  function toast(mensagem) {
+    var el = $("#toast");
+    if (!el) return;
+    el.textContent = mensagem;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+
+  /* =========================================================
+     Render geral
+     ========================================================= */
+
+  function renderAll() {
+    var lista = filtrar();
+    var k = kpis(lista);
+    renderHero(lista, k);
+    renderKpis(lista, k);
+    renderChart();
+    renderDonut();
+    renderRegions();
+    renderSellers();
+    renderProducts();
+    renderStock();
+    renderTable();
+    renderInsights(lista, k);
+    syncFilters();
+  }
+
+  /* =========================================================
+     Eventos
+     ========================================================= */
+
+  function bindEvents() {
+    $("#regiao-chips").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-regiao]");
+      if (!btn) return;
+      var r = btn.getAttribute("data-regiao");
+      if (!r) {
+        state.regioes.clear();
+      } else if (state.regioes.has(r)) {
+        state.regioes.delete(r);
+      } else {
+        state.regioes.add(r);
+      }
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $("#cat-popover").addEventListener("change", function (e) {
+      var cb = e.target.closest("input[data-cat]");
+      if (!cb) return;
+      definirCategoria(cb.value, cb.checked);
+    });
+
+    $("#vend-popover").addEventListener("change", function (e) {
+      var cb = e.target.closest("input[data-vend]");
+      if (!cb) return;
+      definirVendedor(cb.value, cb.checked);
+    });
+
+    $$(".option-clear").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var campo = btn.getAttribute("data-clear");
+        state[campo].clear();
+        if (campo === "categorias") state.focoCategorias = false;
+        if (campo === "vendedores") state.focoVendedores = false;
+        state.pagina = 1;
+        renderAll();
+      });
+    });
+
+    $("#mes-de").addEventListener("change", function (e) {
+      var v = Number(e.target.value);
+      state.mesDe = v;
+      state.mesAte = Math.max(v, state.mesAte);
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $("#mes-ate").addEventListener("change", function (e) {
+      var v = Number(e.target.value);
+      state.mesAte = v;
+      state.mesDe = Math.min(state.mesDe, v);
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $("#presets").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-de]");
+      if (!btn) return;
+      state.mesDe = Number(btn.getAttribute("data-de"));
+      state.mesAte = Number(btn.getAttribute("data-ate"));
+      var dd = $("#dd-periodo");
+      if (dd) dd.open = false;
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $("#limpar").addEventListener("click", limparFiltros);
+
+    $("#metrica").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-metrica]");
+      if (!btn) return;
+      state.metrica = btn.getAttribute("data-metrica");
+      $$("#metrica button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderChart();
+    });
+
+    $("#region-list").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-regiao]");
+      if (!btn) return;
+      var r = btn.getAttribute("data-regiao");
+      if (state.regioes.has(r)) state.regioes.delete(r); else state.regioes.add(r);
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $("#seller-list").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-vendedor]");
+      if (!btn) return;
+      focarVendedor(btn.getAttribute("data-vendedor"));
+    });
+
+    ["#donut-wrap", "#donut-legend"].forEach(function (sel) {
+      var el = $(sel);
+      el.addEventListener("mouseover", function (e) {
+        var t = e.target.closest("[data-cat]");
+        if (!t) return;
+        donutState.hover = t.getAttribute("data-cat");
+        paintDonut();
+      });
+      el.addEventListener("mouseout", function (e) {
+        var t = e.target.closest("[data-cat]");
+        if (!t) return;
+        var related = e.relatedTarget;
+        if (related && t.contains(related)) return;
+        donutState.hover = null;
+        paintDonut();
+      });
+      el.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-cat]");
+        if (!t) return;
+        focarCategoria(t.getAttribute("data-cat"));
+      });
+    });
+
+    $("#chart-overlay").addEventListener("mousemove", function (e) { showChartHover(chartIndexFromEvent(e)); });
+    $("#chart-overlay").addEventListener("mouseleave", hideChartHover);
+    $("#chart-overlay").addEventListener("click", function (e) {
+      var mes = chartIndexFromEvent(e) + 1;
+      if (state.mesDe === mes && state.mesAte === mes) {
+        state.mesDe = 1;
+        state.mesAte = 12;
+      } else {
+        state.mesDe = mes;
+        state.mesAte = mes;
+      }
+      state.pagina = 1;
+      renderAll();
+    });
+
+    $(".stock-head").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-alertas]");
+      if (!btn) return;
+      state.somenteAlertas = btn.getAttribute("data-alertas") === "true";
+      $$(".stock-head .segmented button").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderStock();
+    });
+
+    $("#busca").addEventListener("input", function (e) {
+      state.busca = e.target.value;
+      state.pagina = 1;
+      renderTable();
+    });
+
+    $$("[data-sort]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var campo = btn.getAttribute("data-sort");
+        if (state.ordemCampo === campo) {
+          state.ordemDir = state.ordemDir === "asc" ? "desc" : "asc";
+        } else {
+          state.ordemCampo = campo;
+          state.ordemDir = (campo === "total" || campo === "qtd") ? "desc" : "asc";
+        }
+        renderTable();
+      });
+    });
+
+    $("#pag-prev").addEventListener("click", function () {
+      state.pagina = Math.max(1, state.pagina - 1);
+      renderTable();
+    });
+
+    $("#pag-next").addEventListener("click", function () {
+      state.pagina += 1;
+      renderTable();
+    });
+
+    $("#export-top").addEventListener("click", function () { baixarCsv(filtrar()); });
+    $("#export-tabela").addEventListener("click", function () { baixarCsv(tabelaFiltrada()); });
+
+    document.addEventListener("click", function (e) {
+      $$("details.dropdown").forEach(function (d) {
+        if (d.open && !d.contains(e.target)) d.open = false;
+      });
+    });
+
+    $$("details.dropdown").forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (!d.open) return;
+        $$("details.dropdown").forEach(function (other) { if (other !== d) other.open = false; });
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") $$("details.dropdown").forEach(function (d) { d.open = false; });
+    });
+  }
+
+  /* =========================================================
+     Inicialização
+     ========================================================= */
+
+  buildFilters();
+  bindEvents();
+  renderAll();
+})();
+
+  </script>
+</body>
+</html>
